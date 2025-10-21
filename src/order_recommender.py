@@ -164,14 +164,16 @@ class OrderRecommender:
                 net_requirement = 0
                 safety_stock_needed = 0
         
-        # Order if predicted scrap is significant (> 10 EA/month) - routine replenishment
-        elif predicted_scrap > 10:
+        # Order if predicted scrap is significant (> 8 EA/month) - routine replenishment
+        # Lowered from 10 to catch medium-volume specs with volatile patterns
+        elif predicted_scrap > 8:
             total_requirement = target_order
             net_requirement = target_order
         
-        # For medium volume (3-10 EA/month), order if stock at delivery < 1 month
+        # For medium volume (3-10 EA/month), order if stock at delivery < 0.9 month
+        # Lowered from 1.0 to catch borderline cases and prevent stockout
         else:
-            min_stock_at_delivery = predicted_scrap * 1.0
+            min_stock_at_delivery = predicted_scrap * 0.9
             if stock_at_delivery < min_stock_at_delivery:
                 total_requirement = target_order
                 net_requirement = target_order

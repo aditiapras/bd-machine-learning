@@ -35,12 +35,25 @@ test/models_order_comparison/*.csv
 
 # Data exports
 order_recommendations_*.csv
+order_plan_*.csv
 
 # Test results
 test/backtest_*.csv
 test/backtest_*.txt
 test/order_comparison_*.csv
 test/order_comparison_*.txt
+test/pure_ml_results_*.csv
+test/3_modes_*.csv
+test/*_comparison_*.csv
+test/*_summary_*.csv
+
+
+# Log files
+*.log
+test_output.log
+
+# AI Chat History
+# AI Chat History.md
 
 # Data
 Bladder Machine Learning - Complete.csv
