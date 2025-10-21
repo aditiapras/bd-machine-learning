@@ -1,5 +1,5 @@
 """
-Compare Order Recommendations vs Actual Orders - August 2025
+Compare Order Recommendations vs Actual Orders - July 2025
 Membandingkan rekomendasi order ML dengan actual order yang dibuat
 """
 
@@ -23,7 +23,7 @@ class OrderComparison:
     
     def __init__(self, data_path: str):
         self.data_path = data_path
-        self.test_month = 8
+        self.test_month = 7
         self.test_year = 2025
         
         # Components
@@ -54,7 +54,7 @@ class OrderComparison:
         self.preprocessor = DataPreprocessor(self.data_path)
         df_full = self.preprocessor.preprocess()
         
-        # Split: Training (sampai Juli), Test (Agustus)
+        # Split: Training (sampai Juni), Test (Juli)
         self.df_train = df_full[
             ~((df_full['Month'] == self.test_month) & 
               (df_full['Year'] == self.test_year))
@@ -120,9 +120,9 @@ class OrderComparison:
         return orders_df
     
     def extract_actual_orders(self):
-        """Extract actual orders dari August data"""
+        """Extract actual orders dari July data"""
         print("\n" + "="*80)
-        print("EXTRACTING ACTUAL ORDERS (August 2025)")
+        print("EXTRACTING ACTUAL ORDERS (July 2025)")
         print("="*80)
         
         actual_orders = []
@@ -283,7 +283,7 @@ class OrderComparison:
         
         report = []
         report.append("\n" + "="*120)
-        report.append("ORDER COMPARISON REPORT - AUGUST 2025")
+        report.append("ORDER COMPARISON REPORT - JULY 2025")
         report.append("ML Recommendations vs Actual Orders")
         report.append("="*120)
         
@@ -479,7 +479,7 @@ class OrderComparison:
         timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
         
         # Export detailed comparison
-        filename = f"test/order_comparison_august_{timestamp}.csv"
+        filename = f"test/order_comparison_july_{timestamp}.csv"
         self.comparison.to_csv(filename, index=False)
         print(f"\nComparison data exported to: {filename}")
         
@@ -492,7 +492,7 @@ class OrderComparison:
     def run_comparison(self):
         """Run complete comparison"""
         print("\n" + "="*80)
-        print("ORDER COMPARISON - AUGUST 2025")
+        print("ORDER COMPARISON - JULY 2025")
         print("="*80)
         
         # 1. Prepare data

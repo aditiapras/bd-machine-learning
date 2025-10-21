@@ -129,10 +129,11 @@ class OrderRecommender:
         
         # Actual behavior: Routine replenishment regardless of stock level
         # Analysis shows: Actual orders average 1.16 months of scrap
-        # Fine-tuned to 0.75 month base + safety buffer to match actual pattern
+        # Fine-tuned to 0.71 month base + safety buffer for optimal balance
+        # (Reduced from 0.75 to minimize 5.8% over-prediction)
         
-        # Base order: 0.75 month of predicted demand
-        base_order_months = 0.75
+        # Base order: 0.71 month of predicted demand
+        base_order_months = 0.71
         safety_stock_needed = predicted_scrap * safety_months
         
         # Calculate target order
