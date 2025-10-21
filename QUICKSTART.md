@@ -1,21 +1,51 @@
 # Quick Start Guide
 
+## Prerequisites
+
+**Python 3.12 (Recommended)**
+
+Pastikan Anda menggunakan Python 3.12 untuk kompatibilitas terbaik.
+
+```bash
+python --version
+# Should show: Python 3.12.x
+```
+
 ## Instalasi Dependencies
 
-Jalankan command berikut untuk install semua dependencies:
-
+### macOS/Linux:
 ```bash
 pip3 install -r requirements.txt
 ```
 
-**Note:** Jika Anda menggunakan Python versi lain, sesuaikan command:
-- `pip install -r requirements.txt` (jika pip default ke Python 3)
-- `python -m pip install -r requirements.txt`
+### Windows:
+```bash
+pip install -r requirements.txt
+```
+
+**Recommended: Use Virtual Environment**
+```bash
+# Create virtual environment
+python -m venv venv
+
+# Activate
+source venv/bin/activate  # macOS/Linux
+venv\Scripts\activate     # Windows
+
+# Install dependencies
+pip install -r requirements.txt
+```
 
 ## Menjalankan Aplikasi
 
+### macOS/Linux:
 ```bash
 python3 main.py
+```
+
+### Windows:
+```bash
+python main.py
 ```
 
 ## Menu Aplikasi
