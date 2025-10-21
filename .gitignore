@@ -1,0 +1,57 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Models
+models/trained_models/*.pkl
+models/trained_models/*.csv
+
+# Test models
+test/models_backtest/*.pkl
+test/models_backtest/*.csv
+test/models_order_comparison/*.pkl
+test/models_order_comparison/*.csv
+
+# Data exports
+order_recommendations_*.csv
+
+# Test results
+test/backtest_*.csv
+test/backtest_*.txt
+test/order_comparison_*.csv
+test/order_comparison_*.txt
+
+# Data
+Bladder Machine Learning - Complete.csv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
