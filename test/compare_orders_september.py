@@ -89,7 +89,8 @@ class OrderComparison:
             self.df_train_features,
             self.feature_cols,
             specs=test_specs,
-            min_samples=6
+            min_samples=6,
+            engineer=self.engineer  # Pass engineer object
         )
         
         print(f"Models trained: {len(self.predictor.models)} specs")
@@ -179,7 +180,7 @@ class OrderComparison:
         
         # Merge ML and actual
         comparison = pd.merge(
-            self.ml_orders[['spec', 'maker', 'predicted_need_ea', 'total_boxes_ordered', 
+            self.ml_orders[['spec', 'maker', 'predicted_scrap', 'total_boxes_ordered', 
                            'total_ea_ordered', 'capacity_per_box']],
             self.actual_orders[['spec', 'actual_order_ea', 'actual_order_boxes']],
             on='spec',
@@ -188,7 +189,7 @@ class OrderComparison:
         )
         
         # Fill NaN
-        comparison['predicted_need_ea'] = comparison['predicted_need_ea'].fillna(0)
+        comparison['predicted_scrap'] = comparison['predicted_scrap'].fillna(0)
         comparison['total_boxes_ordered'] = comparison['total_boxes_ordered'].fillna(0)
         comparison['total_ea_ordered'] = comparison['total_ea_ordered'].fillna(0)
         comparison['actual_order_ea'] = comparison['actual_order_ea'].fillna(0)
@@ -280,80 +281,192 @@ class OrderComparison:
         """Generate comparison report"""
         metrics = self.calculate_comparison_metrics()
         
-        if metrics is None:
-            return "No comparison metrics available"
-        
         report = []
-        report.append("\n" + "="*80)
+        report.append("\n" + "="*120)
         report.append("ORDER COMPARISON REPORT - SEPTEMBER 2025")
         report.append("ML Recommendations vs Actual Orders")
-        report.append("="*80)
+        report.append("="*120)
         
-        # Overall Stats
-        report.append("\n" + "-"*80)
-        report.append("OVERALL STATISTICS")
-        report.append("-"*80)
-        report.append(f"Total Specs: {metrics['total_specs_compared']}")
-        report.append(f"  Both ML & Actual ordered: {metrics['both_ordered']}")
-        report.append(f"  ML only (not ordered): {metrics['ml_only']}")
-        report.append(f"  Actual only (ML missed): {metrics['actual_only']}")
-        report.append(f"  Agreement Rate: {metrics['agreement_rate']:.1f}%")
+        # Detailed Comparison Table
+        report.append("\n" + "-"*120)
+        report.append("DETAILED COMPARISON TABLE (ALL SPECS)")
+        report.append("-"*120)
         
-        # EA Comparison
-        report.append("\n" + "-"*80)
-        report.append("QUANTITY (EA) COMPARISON")
-        report.append("-"*80)
-        report.append(f"MAE: {metrics['ea_mae']:.2f} EA")
-        report.append(f"MAPE: {metrics['ea_mape']:.2f}%")
-        report.append(f"RMSE: {metrics['ea_rmse']:.2f} EA")
-        report.append(f"Perfect Matches: {metrics['perfect_ea_matches']}/{metrics['both_ordered']} ({metrics['ea_accuracy_pct']:.1f}%)")
+        if self.comparison is not None and len(self.comparison) > 0:
+            # Create comprehensive table
+            report.append(f"\n{'Spec':<10} | {'Maker':<6} | {'Real EA':<8} | {'Real Box':<8} | {'ML EA':<8} | {'ML Box':<8} | {'Gap EA':<8} | {'Gap Box':<8} | {'Gap %':<8} | {'Status':<15}")
+            report.append("-" * 120)
+            
+            # Sort by actual order EA (descending)
+            comp_sorted = self.comparison.sort_values('actual_order_ea', ascending=False, na_position='last')
+            
+            for _, row in comp_sorted.iterrows():
+                spec = row['spec']
+                maker = row['maker'] if pd.notna(row['maker']) else 'N/A'
+                
+                real_ea = int(row['actual_order_ea']) if pd.notna(row['actual_order_ea']) else 0
+                real_box = int(row['actual_order_boxes']) if pd.notna(row['actual_order_boxes']) else 0
+                ml_ea = int(row['total_ea_ordered']) if pd.notna(row['total_ea_ordered']) else 0
+                ml_box = int(row['total_boxes_ordered']) if pd.notna(row['total_boxes_ordered']) else 0
+                
+                gap_ea = real_ea - ml_ea
+                gap_box = real_box - ml_box
+                gap_pct = (gap_ea / real_ea * 100) if real_ea > 0 else 0
+                
+                status = row['match_status']
+                
+                report.append(f"{spec:<10} | {maker:<6} | {real_ea:<8} | {real_box:<8} | {ml_ea:<8} | {ml_box:<8} | {gap_ea:<8} | {gap_box:<8} | {gap_pct:<8.1f} | {status:<15}")
+            
+            # Summary statistics
+            report.append("-" * 120)
+            total_real_ea = comp_sorted['actual_order_ea'].sum()
+            total_real_box = comp_sorted['actual_order_boxes'].sum()
+            total_ml_ea = comp_sorted['total_ea_ordered'].sum()
+            total_ml_box = comp_sorted['total_boxes_ordered'].sum()
+            
+            report.append(f"{'TOTAL':<10} | {'ALL':<6} | {int(total_real_ea):<8} | {int(total_real_box):<8} | {int(total_ml_ea):<8} | {int(total_ml_box):<8} | {int(total_real_ea - total_ml_ea):<8} | {int(total_real_box - total_ml_box):<8} | {((total_real_ea - total_ml_ea) / total_real_ea * 100 if total_real_ea > 0 else 0):<8.1f} | {'Summary':<15}")
         
-        # Box Comparison
-        report.append("\n" + "-"*80)
-        report.append("BOX COMPARISON")
-        report.append("-"*80)
-        report.append(f"MAE: {metrics['box_mae']:.2f} boxes")
-        report.append(f"MAPE: {metrics['box_mape']:.2f}%")
-        report.append(f"RMSE: {metrics['box_rmse']:.2f} boxes")
-        report.append(f"Perfect Matches: {metrics['perfect_box_matches']}/{metrics['both_ordered']} ({metrics['box_accuracy_pct']:.1f}%)")
+        # ML Order Summary by Maker
+        report.append("\n" + "-"*120)
+        report.append("ML ORDER SUMMARY BY MAKER")
+        report.append("-"*120)
+        
+        if self.ml_orders is not None and len(self.ml_orders) > 0:
+            ml_summary = self.ml_orders.groupby('maker').agg({
+                'spec': 'count',
+                'total_boxes_ordered': 'sum',
+                'total_ea_ordered': 'sum'
+            }).round(0)
+            
+            total_containers_20ft = 0
+            total_containers_40ft = 0
+            
+            for maker in ml_summary.index:
+                row = ml_summary.loc[maker]
+                total_boxes = int(row['total_boxes_ordered'])
+                
+                # Calculate containers based on total boxes per maker
+                # DA: 20ft = 20 boxes, XS/HN: 20ft = 28 boxes
+                if maker == 'DA':
+                    containers_20 = int(np.ceil(total_boxes / 20))
+                elif maker in ['XS', 'HN']:
+                    containers_20 = int(np.ceil(total_boxes / 28))
+                else:
+                    containers_20 = 0
+                
+                total_containers_20ft += containers_20
+                
+                report.append(f"\n{maker}:")
+                report.append(f"  Specs: {int(row['spec'])}")
+                report.append(f"  Total EA: {int(row['total_ea_ordered'])}")
+                report.append(f"  Total Boxes: {total_boxes}")
+                report.append(f"  Containers: {containers_20} x 20ft, 0 x 40ft")
+            
+            report.append(f"\nML TOTAL:")
+            report.append(f"  Specs: {len(self.ml_orders)}")
+            report.append(f"  Total EA: {int(self.ml_orders['total_ea_ordered'].sum())}")
+            report.append(f"  Total Boxes: {int(self.ml_orders['total_boxes_ordered'].sum())}")
+            report.append(f"  Total Containers: {total_containers_20ft} x 20ft, {total_containers_40ft} x 40ft")
+            
+            # List all ML specs
+            report.append(f"\nML SPECS TO ORDER:")
+            for _, row in self.ml_orders.iterrows():
+                report.append(f"  {row['spec']} ({row['maker']}): {int(row['total_ea_ordered'])} EA ({int(row['total_boxes_ordered'])} boxes)")
+        else:
+            report.append("\nNo ML orders generated")
+        
+        # Actual Order Summary by Maker
+        report.append("\n" + "-"*120)
+        report.append("ACTUAL ORDER SUMMARY BY MAKER")
+        report.append("-"*120)
+        
+        if self.actual_orders is not None and len(self.actual_orders) > 0:
+            actual_summary = self.actual_orders.groupby('maker').agg({
+                'spec': 'count',
+                'actual_order_boxes': 'sum',
+                'actual_order_ea': 'sum'
+            }).round(0)
+            
+            for maker in actual_summary.index:
+                row = actual_summary.loc[maker]
+                report.append(f"\n{maker}:")
+                report.append(f"  Specs: {int(row['spec'])}")
+                report.append(f"  Total EA: {int(row['actual_order_ea'])}")
+                report.append(f"  Total Boxes: {int(row['actual_order_boxes'])}")
+            
+            report.append(f"\nACTUAL TOTAL:")
+            report.append(f"  Specs: {len(self.actual_orders)}")
+            report.append(f"  Total EA: {int(self.actual_orders['actual_order_ea'].sum())}")
+            report.append(f"  Total Boxes: {int(self.actual_orders['actual_order_boxes'].sum())}")
+            
+            # List all actual specs
+            report.append(f"\nACTUAL SPECS ORDERED:")
+            for _, row in self.actual_orders.iterrows():
+                report.append(f"  {row['spec']} ({row['maker']}): {int(row['actual_order_ea'])} EA ({int(row['actual_order_boxes'])} boxes)")
+        else:
+            report.append("\nNo actual orders found")
+        
+        # Comparison Metrics
+        if metrics is not None:
+            report.append("\n" + "-"*120)
+            report.append("COMPARISON METRICS")
+            report.append("-"*120)
+            report.append(f"Total Specs: {metrics['total_specs_compared']}")
+            report.append(f"  Both ML & Actual ordered: {metrics['both_ordered']}")
+            report.append(f"  ML only (not ordered): {metrics['ml_only']}")
+            report.append(f"  Actual only (ML missed): {metrics['actual_only']}")
+            report.append(f"  Agreement Rate: {metrics['agreement_rate']:.1f}%")
+            
+            report.append("\n" + "-"*120)
+            report.append("QUANTITY (EA) COMPARISON")
+            report.append("-"*120)
+            report.append(f"MAE: {metrics['ea_mae']:.2f} EA")
+            report.append(f"MAPE: {metrics['ea_mape']:.2f}%")
+            report.append(f"RMSE: {metrics['ea_rmse']:.2f} EA")
+            report.append(f"Perfect Matches: {metrics['perfect_ea_matches']}/{metrics['both_ordered']} ({metrics['ea_accuracy_pct']:.1f}%)")
+            
+            report.append("\n" + "-"*120)
+            report.append("BOX COMPARISON")
+            report.append("-"*120)
+            report.append(f"MAE: {metrics['box_mae']:.2f} boxes")
+            report.append(f"MAPE: {metrics['box_mape']:.2f}%")
+            report.append(f"RMSE: {metrics['box_rmse']:.2f} boxes")
+            report.append(f"Perfect Matches: {metrics['perfect_box_matches']}/{metrics['both_ordered']} ({metrics['box_accuracy_pct']:.1f}%)")
         
         # Detailed comparison for both ordered
-        both_ordered = self.comparison[self.comparison['match_status'] == 'Both ordered'].copy()
-        
-        if len(both_ordered) > 0:
-            report.append("\n" + "-"*80)
-            report.append("DETAILED COMPARISON (Both Ordered)")
-            report.append("-"*80)
+        if self.comparison is not None:
+            both_ordered = self.comparison[self.comparison['match_status'] == 'Both ordered']
             
-            # Sort by absolute box difference
-            both_ordered['abs_box_diff'] = both_ordered['box_diff'].abs()
-            both_ordered = both_ordered.sort_values('abs_box_diff')
+            if len(both_ordered) > 0:
+                report.append("\n" + "-"*120)
+                report.append("DETAILED COMPARISON (Both Ordered)")
+                report.append("-"*120)
+                
+                for _, row in both_ordered.iterrows():
+                    report.append(f"\n{row['spec']} ({row['maker']}):")
+                    report.append(f"  ML: {int(row['total_ea_ordered'])} EA ({int(row['total_boxes_ordered'])} boxes)")
+                    report.append(f"  Actual: {int(row['actual_order_ea'])} EA ({int(row['actual_order_boxes'])} boxes)")
+                    report.append(f"  Diff: {int(row['ea_diff'])} EA ({int(row['box_diff'])} boxes)")
             
-            for _, row in both_ordered.head(20).iterrows():
-                report.append(f"\n{row['spec']} ({row['maker']}):")
-                report.append(f"  ML: {row['total_ea_ordered']:.0f} EA ({row['total_boxes_ordered']:.0f} boxes)")
-                report.append(f"  Actual: {row['actual_order_ea']:.0f} EA ({row['actual_order_boxes']:.0f} boxes)")
-                report.append(f"  Diff: {row['ea_diff']:.0f} EA ({row['box_diff']:.0f} boxes)")
+            # ML only specs
+            ml_only = self.comparison[self.comparison['match_status'] == 'ML only']
+            if len(ml_only) > 0:
+                report.append("\n" + "-"*120)
+                report.append(f"ML RECOMMENDED BUT NOT ORDERED ({len(ml_only)} specs)")
+                report.append("-"*120)
+                for _, row in ml_only.iterrows():
+                    report.append(f"{row['spec']}: {int(row['total_ea_ordered'])} EA ({int(row['total_boxes_ordered'])} boxes)")
+            
+            # Actual only specs
+            actual_only = self.comparison[self.comparison['match_status'] == 'Actual only']
+            if len(actual_only) > 0:
+                report.append("\n" + "-"*120)
+                report.append(f"ORDERED BUT ML DIDN'T RECOMMEND ({len(actual_only)} specs)")
+                report.append("-"*120)
+                for _, row in actual_only.head(30).iterrows():  # Show all
+                    report.append(f"{row['spec']}: {int(row['actual_order_ea'])} EA ({int(row['actual_order_boxes'])} boxes)")
         
-        # ML only (recommended but not ordered)
-        ml_only = self.comparison[self.comparison['match_status'] == 'ML only']
-        if len(ml_only) > 0:
-            report.append("\n" + "-"*80)
-            report.append(f"ML RECOMMENDED BUT NOT ORDERED ({len(ml_only)} specs)")
-            report.append("-"*80)
-            for _, row in ml_only.head(10).iterrows():
-                report.append(f"{row['spec']}: {row['total_ea_ordered']:.0f} EA ({row['total_boxes_ordered']:.0f} boxes)")
-        
-        # Actual only (ordered but ML didn't recommend)
-        actual_only = self.comparison[self.comparison['match_status'] == 'Actual only']
-        if len(actual_only) > 0:
-            report.append("\n" + "-"*80)
-            report.append(f"ORDERED BUT ML DIDN'T RECOMMEND ({len(actual_only)} specs)")
-            report.append("-"*80)
-            for _, row in actual_only.head(10).iterrows():
-                report.append(f"{row['spec']}: {row['actual_order_ea']:.0f} EA ({row['actual_order_boxes']:.0f} boxes)")
-        
-        report.append("\n" + "="*80)
+        report.append("\n" + "="*120)
         
         return "\n".join(report)
     

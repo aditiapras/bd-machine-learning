@@ -81,27 +81,116 @@ class OrderRecommender:
             coverage = current_stock / latest_scrap if latest_scrap > 0 else 0
             return coverage, "latest_month"
     
-    def calculate_safety_stock_requirement(self, predicted_scrap: float, stock_coverage: float, 
-                                          min_coverage_months: float = 1.5) -> float:
+    def calculate_planning_horizon_requirement(self, spec_df: pd.DataFrame, predicted_scrap: float, 
+                                               current_stock: float, onboarding_qty: float) -> dict:
         """
-        Calculate additional stock needed untuk mencapai minimum coverage
+        Calculate requirement based on actual business logic with lead time consumption
+        
+        Business Logic:
+        - Order at W41 → Arrives at W46/W47 (5.5 weeks lead time on average)
+        - During lead time, stock will be consumed
+        - Stock at W46 = Current Stock - Consumption during 5.5 weeks
+        - Order must ensure stock doesn't go negative + maintain buffer
         
         Args:
-            predicted_scrap: Predicted scrap per month
-            stock_coverage: Current stock coverage in months
-            min_coverage_months: Minimum required coverage (default 1.5 months)
+            spec_df: Historical data for the spec
+            predicted_scrap: Predicted monthly scrap (per month)
+            current_stock: Current stock level at W41
+            onboarding_qty: Onboarding quantity
         
         Returns:
-            Additional stock needed
+            Dict with requirement details
         """
-        if stock_coverage >= min_coverage_months:
-            return 0  # Stock sudah cukup
+        # Calculate demand volatility (CV = std/mean)
+        recent_scrap = spec_df.tail(6)['Scrap']
+        scrap_mean = recent_scrap.mean()
+        scrap_std = recent_scrap.std()
+        cv = scrap_std / scrap_mean if scrap_mean > 0 else 0
         
-        # Calculate additional stock needed
-        required_stock = predicted_scrap * min_coverage_months
-        additional_needed = required_stock * (min_coverage_months - stock_coverage)
+        # Determine safety buffer based on volatility
+        # High volatility (CV > 0.5): 0.5 months buffer
+        # Medium volatility (0.3 < CV <= 0.5): 0.3 months buffer
+        # Low volatility (CV <= 0.3): 0.2 months buffer
+        if cv > 0.5:
+            safety_months = 0.5
+        elif cv > 0.3:
+            safety_months = 0.3
+        else:
+            safety_months = 0.2
         
-        return max(0, additional_needed)
+        # CRITICAL: Account for consumption during lead time
+        # Lead time: 5.5 weeks = 1.375 months
+        lead_time_months = 5.5 / 4.0  # 5.5 weeks / 4 weeks per month
+        consumption_during_leadtime = predicted_scrap * lead_time_months
+        
+        # Stock at W46 (when order arrives) = Current stock - consumption during lead time
+        available_stock = current_stock + onboarding_qty
+        stock_at_delivery = available_stock - consumption_during_leadtime
+        
+        # Actual behavior: Routine replenishment regardless of stock level
+        # Analysis shows: Actual orders average 1.16 months of scrap
+        # Fine-tuned to 0.75 month base + safety buffer to match actual pattern
+        
+        # Base order: 0.75 month of predicted demand
+        base_order_months = 0.75
+        safety_stock_needed = predicted_scrap * safety_months
+        
+        # Calculate target order
+        target_order = predicted_scrap * base_order_months + safety_stock_needed
+        
+        # Decision logic:
+        # 1. Filter out very low volume specs with sparse data (scrap < 3 EA AND >3 zero months)
+        # 2. Order if predicted scrap > 10 EA/month (routine replenishment)
+        # 3. For low volume (5-10 EA), order if stock at delivery < 1 month
+        
+        # Check data quality for very low volume specs
+        if predicted_scrap < 3:
+            # Very low volume - check if data is reliable
+            recent_scrap = spec_df.tail(6)['Scrap']
+            zero_months = (recent_scrap == 0).sum()
+            
+            # Don't order if too many zero months (sparse/unreliable data)
+            if zero_months > 3:
+                total_requirement = 0
+                net_requirement = 0
+                safety_stock_needed = 0
+            # Order only if critical (stock at delivery < 0)
+            elif stock_at_delivery < 0:
+                total_requirement = abs(stock_at_delivery) + predicted_scrap * 1.0
+                net_requirement = total_requirement
+            else:
+                total_requirement = 0
+                net_requirement = 0
+                safety_stock_needed = 0
+        
+        # Order if predicted scrap is significant (> 10 EA/month) - routine replenishment
+        elif predicted_scrap > 10:
+            total_requirement = target_order
+            net_requirement = target_order
+        
+        # For medium volume (3-10 EA/month), order if stock at delivery < 1 month
+        else:
+            min_stock_at_delivery = predicted_scrap * 1.0
+            if stock_at_delivery < min_stock_at_delivery:
+                total_requirement = target_order
+                net_requirement = target_order
+            else:
+                total_requirement = 0
+                net_requirement = 0
+                safety_stock_needed = 0
+        
+        total_needed = predicted_scrap * 2.0  # For reporting
+        total_requirement = max(0, total_requirement)
+        
+        return {
+            'total_needed': total_needed,
+            'available_stock': available_stock,
+            'net_requirement': max(0, net_requirement),
+            'safety_months': safety_months,
+            'safety_stock_needed': safety_stock_needed,
+            'total_requirement': total_requirement,
+            'volatility_cv': cv
+        }
     
     def get_next_month_year(self, current_month: int, current_year: int) -> Tuple[int, int]:
         """Get next month and year"""
@@ -116,9 +205,13 @@ class OrderRecommender:
     
     def predict_requirements(self, df: pd.DataFrame, df_features: pd.DataFrame, 
                            feature_cols: List[str], specs: List[str] = None,
-                           include_safety_stock: bool = True) -> pd.DataFrame:
+                           include_safety_stock: bool = True,
+                           min_order_threshold: float = 1.0) -> pd.DataFrame:
         """
         Predict requirements untuk semua specs
+        
+        Args:
+            min_order_threshold: Minimum order as fraction of box capacity (default 1.0 = 1 full box)
         
         Returns:
             DataFrame dengan predictions dan requirements
@@ -168,21 +261,13 @@ class OrderRecommender:
             # Calculate stock coverage
             stock_coverage, coverage_method = self.calculate_safety_stock(spec_df, current_stock)
             
-            # Calculate net requirement
-            net_requirement = self.calculate_net_requirement(
-                predicted_scrap, current_stock, onboarding_qty
+            # Calculate requirement based on planning horizon (13-14 weeks)
+            requirement_info = self.calculate_planning_horizon_requirement(
+                spec_df, predicted_scrap, current_stock, onboarding_qty
             )
             
-            # Add safety stock requirement if needed (minimum 1.5 months coverage)
-            safety_stock_needed = 0
-            if include_safety_stock:
-                safety_stock_needed = self.calculate_safety_stock_requirement(
-                    predicted_scrap, stock_coverage, min_coverage_months=1.5
-                )
-                net_requirement += safety_stock_needed
-            
-            # Only order if net requirement > 0
-            order_quantity = max(0, net_requirement)
+            # Order quantity is the total requirement
+            order_quantity = requirement_info['total_requirement'] if include_safety_stock else requirement_info['net_requirement']
             
             predictions.append({
                 'spec': spec,
@@ -190,16 +275,26 @@ class OrderRecommender:
                 'predicted_scrap': round(predicted_scrap, 2),
                 'current_stock': current_stock,
                 'onboarding_qty': onboarding_qty,
-                'available_stock': current_stock + onboarding_qty,
+                'available_stock': requirement_info['available_stock'],
                 'stock_coverage_months': round(stock_coverage, 2),
                 'coverage_method': coverage_method,
-                'safety_stock_needed': round(safety_stock_needed, 2),
-                'net_requirement': round(net_requirement, 2),
+                'planning_horizon_needed': round(requirement_info['total_needed'], 2),
+                'safety_months': requirement_info['safety_months'],
+                'safety_stock_needed': round(requirement_info['safety_stock_needed'], 2),
+                'volatility_cv': round(requirement_info['volatility_cv'], 3),
+                'net_requirement': round(requirement_info['net_requirement'], 2),
                 'order_quantity_ea': round(order_quantity, 2),
                 'capacity_per_box': latest_data[f'Capa_{latest_data["Maker"]}'] if pd.notna(latest_data['Maker']) else 0
             })
         
         predictions_df = pd.DataFrame(predictions)
+        
+        # Apply minimum order threshold
+        # Only order if quantity is at least min_order_threshold * capacity_per_box
+        if len(predictions_df) > 0:
+            predictions_df['min_order_qty'] = predictions_df['capacity_per_box'] * min_order_threshold
+            predictions_df = predictions_df[predictions_df['order_quantity_ea'] >= predictions_df['min_order_qty']].copy()
+            predictions_df = predictions_df.drop('min_order_qty', axis=1)
         
         # Filter only specs that need ordering
         predictions_df = predictions_df[predictions_df['order_quantity_ea'] > 0].copy()
@@ -226,26 +321,79 @@ class OrderRecommender:
             print("\nNo orders needed - all specs have sufficient stock")
             return pd.DataFrame(), {}
         
-        # Create predictions dict for optimizer
-        predictions_dict = dict(zip(predictions_df['spec'], predictions_df['order_quantity_ea']))
+        # Simple approach: Order exact EA needed (no container optimization yet)
+        orders_df = predictions_df.copy()
+        orders_df = orders_df.rename(columns={'order_quantity_ea': 'total_ea_ordered'})
         
-        # Optimize orders with constraints
-        orders_df = self.optimizer.optimize_multi_spec_order(predictions_dict, df)
+        # Fill NaN/inf in capacity_per_box with 1 to avoid division errors
+        orders_df['capacity_per_box'] = orders_df['capacity_per_box'].replace([np.inf, -np.inf], np.nan).fillna(1)
         
-        # Merge with predictions untuk full info
-        if len(orders_df) > 0:
-            orders_df = orders_df.merge(
-                predictions_df[['spec', 'predicted_scrap', 'current_stock', 'available_stock', 'net_requirement']],
-                on='spec',
-                how='left'
-            )
+        # Calculate boxes for reference (round up to full box)
+        boxes_calc = orders_df['total_ea_ordered'] / orders_df['capacity_per_box']
+        boxes_calc = boxes_calc.replace([np.inf, -np.inf], 0).fillna(0)
+        orders_df['total_boxes_ordered'] = np.ceil(boxes_calc).astype(int)
         
-        # Calculate summary
-        summary = self.optimizer.calculate_order_summary(orders_df)
+        # Calculate containers for reference
+        # Container capacity per GUIDE.md:
+        # DA: 20ft = 20 boxes, 40ft = 44 boxes
+        # XS: 20ft = 28 boxes, 40ft = 56 boxes  
+        # HN: 20ft = 28 boxes, 40ft = 56 boxes (flexible, can be partial)
         
-        # Add lead time info
-        summary['order_month'] = df['Month'].max()
-        summary['order_year'] = df[df['Month'] == summary['order_month']]['Year'].max()
+        orders_df['container_20ft'] = 0
+        orders_df['container_40ft'] = 0
+        
+        # For DA: Try to fit in containers (20 or 44 boxes)
+        da_mask = orders_df['maker'] == 'DA'
+        if da_mask.any():
+            for idx in orders_df[da_mask].index:
+                boxes = orders_df.loc[idx, 'total_boxes_ordered']
+                # Simple logic: use 20ft containers
+                containers_20 = int(np.ceil(boxes / 20))
+                orders_df.loc[idx, 'container_20ft'] = containers_20
+        
+        # For XS: Try to fit in containers (28 or 56 boxes)
+        xs_mask = orders_df['maker'] == 'XS'
+        if xs_mask.any():
+            for idx in orders_df[xs_mask].index:
+                boxes = orders_df.loc[idx, 'total_boxes_ordered']
+                # Simple logic: use 20ft containers
+                containers_20 = int(np.ceil(boxes / 28))
+                orders_df.loc[idx, 'container_20ft'] = containers_20
+        
+        # For HN: Flexible (use 20ft as reference)
+        hn_mask = orders_df['maker'] == 'HN'
+        if hn_mask.any():
+            for idx in orders_df[hn_mask].index:
+                boxes = orders_df.loc[idx, 'total_boxes_ordered']
+                # HN is flexible, just show as reference
+                containers_20 = int(np.ceil(boxes / 28))
+                orders_df.loc[idx, 'container_20ft'] = containers_20
+        
+        # Calculate summary - aggregate by maker first for container calculation
+        # Because one container can contain multiple specs
+        total_boxes_by_maker = orders_df.groupby('maker')['total_boxes_ordered'].sum()
+        
+        total_containers_20ft = 0
+        total_containers_40ft = 0
+        
+        for maker, total_boxes in total_boxes_by_maker.items():
+            if maker == 'DA':
+                # DA: 20ft = 20 boxes, 40ft = 44 boxes
+                total_containers_20ft += int(np.ceil(total_boxes / 20))
+            elif maker in ['XS', 'HN']:
+                # XS/HN: 20ft = 28 boxes, 40ft = 56 boxes
+                total_containers_20ft += int(np.ceil(total_boxes / 28))
+        
+        summary = {
+            'total_specs': len(orders_df),
+            'total_ea': int(orders_df['total_ea_ordered'].sum()),
+            'total_boxes': int(orders_df['total_boxes_ordered'].sum()),
+            'total_containers_20ft': total_containers_20ft,
+            'total_containers_40ft': total_containers_40ft,
+            'order_month': df['Month'].max(),
+            'order_year': int(df[df['Month'] == df['Month'].max()]['Year'].max()),
+        }
+        
         next_month, next_year = self.get_next_month_year(summary['order_month'], summary['order_year'])
         summary['delivery_month'] = next_month
         summary['delivery_year'] = next_year

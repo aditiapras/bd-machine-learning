@@ -2,6 +2,17 @@
 
 Project untuk memprediksi kebutuhan bladder dan membuat rekomendasi order menggunakan XGBoost.
 
+## 📚 Documentation
+
+- **[GUIDE.md](GUIDE.md)** - Project specification & requirements
+- **[QUICKSTART.md](QUICKSTART.md)** - Quick start guide
+- **[INSTALLATION.md](INSTALLATION.md)** - Detailed installation instructions
+- **[IMPROVEMENTS.md](IMPROVEMENTS.md)** - Model improvements & fine-tuning details
+- **[TEST_RESULTS_SUMMARY.md](TEST_RESULTS_SUMMARY.md)** - Comprehensive test results
+- **[PARAMETER_TUNING_GUIDE.md](PARAMETER_TUNING_GUIDE.md)** - How to adjust system behavior
+- **[TESTING_GUIDE.md](TESTING_GUIDE.md)** - Testing methodology
+- **[test/README.md](test/README.md)** - Testing suite documentation
+
 ## Setup
 
 ### Prerequisites

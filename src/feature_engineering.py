@@ -161,6 +161,9 @@ class FeatureEngineer:
         # Tapi simpan minimal data untuk training
         spec_df = spec_df.fillna(0)
         
+        # Handle infinite values
+        spec_df = spec_df.replace([np.inf, -np.inf], 0)
+        
         print(f"Features prepared: {len(spec_df)} rows, {len(spec_df.columns)} columns")
         
         return spec_df
@@ -179,7 +182,7 @@ class FeatureEngineer:
             'Scrap_Growth', 'Prod_Growth'
         ]
         
-        # Add maker dummies
+        # Add maker dummies - these should exist after create_maker_features()
         maker_cols = [col for col in self.df.columns if col.startswith('Maker_')]
         feature_cols.extend(maker_cols)
         

@@ -25,11 +25,12 @@ Masing-masing data ini akan diolah dan dijadikan fitur untuk model machine learn
 
 Contoh data:
 
-Month | Year | Spec | Scrap | Prod Qty | Cycle | Stock | History Order by maker | Kapasitas Box by maker | Main Maker | Onboarding Stock | ETA Bladder
-1 | 2025 | BE46AI | 215 | 77032 | 358 | 579 | --- | --- | XS | TRUE | 10/18/2025
-2 | 2025 | BE46AI | 215 | 77032 | 358 | 579 | --- | --- | XS | TRUE | 10/18/2025
-3 | 2025 | BE46AI | 215 | 77032 | 358 | 579 | --- | --- | XS | TRUE | 10/18/2025
-4 | 2025 | BE46AI | 215 | 77032 | 358 | 579 | --- | --- | XS | TRUE | 10/18/2025
+| Month | Year | Spec   | Scrap | Prod Qty | Cycle | Stock | History Order by maker | Kapasitas Box by maker | Main Maker | Onboarding Stock | ETA Bladder |
+| ----- | ---- | ------ | ----- | -------- | ----- | ----- | ---------------------- | ---------------------- | ---------- | ---------------- | ----------- |
+| 1     | 2025 | BE46AI | 215   | 77032    | 358   | 579   | ---                    | ---                    | XS         | TRUE             | 10/18/2025  |
+| 2     | 2025 | BE46AI | 215   | 77032    | 358   | 579   | ---                    | ---                    | XS         | TRUE             | 10/18/2025  |
+| 3     | 2025 | BE46AI | 215   | 77032    | 358   | 579   | ---                    | ---                    | XS         | TRUE             | 10/18/2025  |
+| 4     | 2025 | BE46AI | 215   | 77032    | 358   | 579   | ---                    | ---                    | XS         | TRUE             | 10/18/2025  |
 
 ETA adalah tanggal yang diharapkan bladder akan sampai di gudang, tetapi jika is Onboarding Stock TRUE. Jika is Onboarding Stock FALSE maka tidak perlu dihitung.
 
@@ -46,17 +47,17 @@ Constraints yang diterapkan adalah:
 1. Minimum Order adalah 1 box, dan harus full box. TIDAK BOLEH 0.5 box.
 2. Container:
    - DA: 20ft = 20 box, 40ft = 44 box
-   - XS: 40ft = 28 box, 40ft = 56 box
+   - XS: 20ft = 28 box, 40ft = 56 box
    - HN: 20ft = 28 box, 40ft = 56 box
 3. Kombinasi Order khusus DA dan XS boleh:
    - DA: 20ft = 20 box, atau 40ft = 44 box, atau 1x20ft + 1x40ft = 64 box
-   - XS: 40ft = 28 box, atau 40ft = 56 box, atau 1x20ft + 1x40ft = 84 box
+   - XS: 20ft = 28 box, atau 40ft = 56 box, atau 1x20ft + 1x40ft = 84 box
 4. Order harus full kapasitas container, terkecuali HN.
 5. Dalam satu container TIDAK BOLEH ada order dari maker yang berbeda.
 6. Dalam satu container BOLEH diisi oleh lebih dari 1 spec bladder. (Misal BE46AI 13 Box dan BD40AI 8 Box)
 7. Ketentuan Kapasitas strict dan harus diikuti, TIDAK BISA ORDER 1x20ft <20 box, atau 1x40ft <44 box. KECUALI HN.
 
-Ketika menentukan order, minimum safety stock adalah 1.5 Bulan kedepan. Sejak order diterima, maka safety stock akan dihitung dari situ. Perhitungannya adalah Stock / Scrap 3 Bulan terakhir atau Stock / Scrap 6 Bulan terakhir, yang mana yang lebih akurat.
+Ketika menentukan order, minimum safety stock adalah 1.5 Bulan kedepan. Sejak order diterima, maka safety stock akan dihitung dari situ. Perhitungannya adalah $\frac{Stock}{Scrap}$ 3 Bulan terakhir atau $\frac{Stock}{Scrap}$ 6 Bulan terakhir, yang mana yang lebih akurat. Contoh BE46AI rata-rata Scrap adalah 215 EA per bulan, maka safety stock adalah $\frac{579}{215}$ = 2.6 Bulan.
 
 Lead time order adalah 5-6 Minggu sejak order dibuat. Misal saya order di range tanggal 1-7 diawal bulan, maka lead time terhitung dari situ. Jadi kurang lebih sampai tanggal 15-21 di bulan berikutnya.
 

@@ -92,7 +92,8 @@ class BladderMLApp:
             self.df_features, 
             self.feature_cols, 
             specs,
-            min_samples=10
+            min_samples=10,
+            engineer=self.engineer
         )
         
         # Save models

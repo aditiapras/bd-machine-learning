@@ -36,6 +36,10 @@ class BladderPredictor:
         # Sort by time
         df = df.sort_values(['Year', 'Month'])
         
+        # Handle any remaining inf values
+        df = df.replace([np.inf, -np.inf], np.nan)
+        df = df.fillna(0)
+        
         # Features dan target
         X = df[feature_cols].copy()
         y = df[target_col].copy()
@@ -58,15 +62,19 @@ class BladderPredictor:
         print(f"\nTraining model for spec: {spec}")
         print(f"Training samples: {len(X_train)}")
         
-        # Default parameters
+        # Default parameters - optimized for better generalization
         if params is None:
             params = {
                 'objective': 'reg:squarederror',
-                'max_depth': 6,
-                'learning_rate': 0.1,
-                'n_estimators': 100,
+                'max_depth': 4,  # Reduced from 6 to prevent overfitting
+                'learning_rate': 0.05,  # Reduced for better convergence
+                'n_estimators': 150,  # Increased for better learning
                 'subsample': 0.8,
                 'colsample_bytree': 0.8,
+                'min_child_weight': 3,  # Added to handle small datasets better
+                'gamma': 0.1,  # Added regularization
+                'reg_alpha': 0.1,  # L1 regularization
+                'reg_lambda': 1.0,  # L2 regularization
                 'random_state': 42,
                 'verbosity': 0
             }
@@ -131,9 +139,12 @@ class BladderPredictor:
         return metrics
     
     def predict_next_month(self, df: pd.DataFrame, feature_cols: List[str], 
-                          spec: str, next_month: int, next_year: int) -> float:
+                          spec: str, next_month: int, next_year: int, use_ensemble: bool = True) -> float:
         """
         Predict kebutuhan bladder untuk bulan berikutnya
+        
+        Args:
+            use_ensemble: If True, use weighted average of multiple prediction methods
         """
         if spec not in self.models:
             print(f"Warning: No model found for {spec}")
@@ -173,11 +184,30 @@ class BladderPredictor:
             latest['Scrap_Rolling_Mean_6'] = spec_df.iloc[-6:]['Scrap'].mean()
             latest['Scrap_Rolling_Std_6'] = spec_df.iloc[-6:]['Scrap'].std()
         
+        # Update trend features
+        if len(spec_df) >= 2:
+            latest['Scrap_Growth'] = spec_df.iloc[-1]['Scrap'] / spec_df.iloc[-2]['Scrap'] - 1 if spec_df.iloc[-2]['Scrap'] != 0 else 0
+            latest['Prod_Growth'] = spec_df.iloc[-1]['Prod_Qty'] / spec_df.iloc[-2]['Prod_Qty'] - 1 if spec_df.iloc[-2]['Prod_Qty'] != 0 else 0
+        else:
+            latest['Scrap_Growth'] = 0
+            latest['Prod_Growth'] = 0
+        
         # Prepare features
         X_pred = latest[feature_cols].values.reshape(1, -1)
         
-        # Predict
-        prediction = model.predict(X_pred)[0]
+        # ML Prediction
+        ml_prediction = model.predict(X_pred)[0]
+        
+        # Ensemble: Combine ML with simple moving average
+        if use_ensemble and len(spec_df) >= 3:
+            # Simple moving average (last 3 months)
+            ma_prediction = spec_df.iloc[-3:]['Scrap'].mean()
+            
+            # Weighted average: 70% ML, 30% moving average
+            # This helps stabilize predictions for volatile specs
+            prediction = 0.7 * ml_prediction + 0.3 * ma_prediction
+        else:
+            prediction = ml_prediction
         
         # Ensure non-negative
         prediction = max(0, prediction)
@@ -236,7 +266,7 @@ class BladderPredictor:
         return df
     
     def train_all_specs(self, df_features: pd.DataFrame, feature_cols: List[str], 
-                       specs: List[str] = None, min_samples: int = 10) -> Dict:
+                       specs: List[str] = None, min_samples: int = 10, engineer: object = None) -> Dict:
         """
         Train models untuk semua specs atau list specs tertentu
         """
@@ -250,7 +280,14 @@ class BladderPredictor:
         results = {}
         
         for spec in specs:
-            spec_df = df_features[df_features['Code'] == spec].copy()
+            # Prepare per-spec features first
+            if engineer is not None:
+                spec_df = engineer.prepare_features_for_spec(spec)
+                if spec_df is None:
+                    print(f"\nSkipping {spec}: no data")
+                    continue
+            else:
+                spec_df = df_features[df_features['Code'] == spec].copy()
             
             # Skip jika data terlalu sedikit
             if len(spec_df) < min_samples:

@@ -277,8 +277,8 @@ Input: Spec, Current Data, Next Month/Year
   ├─► Prepare features for next month
   │   ├─► Update time features
   │   │   ├─► Month = next_month
-  │   │   ├─► Month_Sin = sin(2π × month/12)
-  │   │   ├─► Month_Cos = cos(2π × month/12)
+  │   │   ├─► $Month\_Sin = \sin(2\pi \times \frac{month}{12})$
+  │   │   ├─► $Month\_Cos = \cos(2\pi \times \frac{month}{12})$
   │   │   └─► Quarter = calculated
   │   │
   │   ├─► Update lag features

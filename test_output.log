@@ -1,0 +1,3821 @@
+
+================================================================================
+                    BLADDER ML - COMPREHENSIVE TESTING SUITE                    
+================================================================================
+
+Started at: 2025-10-21 22:47:23
+✓ Data file found: Bladder Machine Learning - Complete.csv
+
+================================================================================
+                        TEST 1: BACKTEST SEPTEMBER 2025                         
+================================================================================
+Training with data until August, predicting September
+Comparing predictions vs actual scrap
+
+================================================================================
+SEPTEMBER 2025 BACKTEST
+Train with data until August 2025, predict September 2025
+================================================================================
+
+================================================================================
+LOADING AND SPLITTING DATA
+================================================================================
+Loading data from Bladder Machine Learning - Complete.csv...
+Data loaded: 1680 rows, 16 columns
+Cleaning data...
+Data cleaned: 1680 rows
+Calculating onboarding stock...
+Onboarding stock calculated
+
+=== Data Summary ===
+Total records: 1680
+Date range: 1/2024 - 12/2025
+Total specs: 80
+Makers: ['XS', 'HN', 'DA']
+
+Training data: 1600 rows (Jan 2024 - Aug 2025)
+Testing data: 80 rows (Sep 2025)
+Total specs in test: 80
+
+================================================================================
+FEATURE ENGINEERING
+================================================================================
+
+=== Feature Engineering ===
+Creating time features...
+Creating ratio features...
+Creating maker features...
+Total features created: 30
+Features created: 28 features
+
+================================================================================
+TRAINING MODELS (Data sampai Agustus 2025)
+================================================================================
+
+============================================================
+Training models for 80 specs
+============================================================
+
+Preparing features for spec: B40740
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: B40740
+Training samples: 16
+Model trained for B40740
+
+Top 5 important features:
+      feature  importance
+0       Month         0.0
+1   Month_Sin         0.0
+26   Maker_XS         0.0
+25   Maker_HN         0.0
+24   Maker_DA         0.0
+
+=== Model Performance for B40740 ===
+RMSE: 0.00
+MAE: 0.00
+R²: 1.0000
+MAPE: 0.00%
+
+Preparing features for spec: B43540
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: B43540
+Training samples: 16
+Model trained for B43540
+
+Top 5 important features:
+      feature  importance
+0       Month         0.0
+1   Month_Sin         0.0
+26   Maker_XS         0.0
+25   Maker_HN         0.0
+24   Maker_DA         0.0
+
+=== Model Performance for B43540 ===
+RMSE: 0.00
+MAE: 0.00
+R²: 1.0000
+MAPE: 0.00%
+
+Preparing features for spec: B43740
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: B43740
+Training samples: 16
+Model trained for B43740
+
+Top 5 important features:
+      feature  importance
+0       Month         0.0
+1   Month_Sin         0.0
+26   Maker_XS         0.0
+25   Maker_HN         0.0
+24   Maker_DA         0.0
+
+=== Model Performance for B43740 ===
+RMSE: 0.00
+MAE: 0.00
+R²: 1.0000
+MAPE: 0.00%
+
+Preparing features for spec: B50750
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: B50750
+Training samples: 16
+Model trained for B50750
+
+Top 5 important features:
+                feature  importance
+6        Adjusted_Stock    0.315982
+4              Prod_Qty    0.239277
+19  Scrap_Rolling_Std_3    0.135691
+23          Prod_Growth    0.061273
+8        Stock_Coverage    0.055012
+
+=== Model Performance for B50750 ===
+RMSE: 5.93
+MAE: 5.34
+R²: 0.1425
+MAPE: 17.70%
+
+Preparing features for spec: B52750
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: B52750
+Training samples: 16
+Model trained for B52750
+
+Top 5 important features:
+                 feature  importance
+4               Prod_Qty    0.275389
+8         Stock_Coverage    0.228260
+2              Month_Cos    0.115471
+22          Scrap_Growth    0.109601
+18  Scrap_Rolling_Mean_3    0.062762
+
+=== Model Performance for B52750 ===
+RMSE: 7.21
+MAE: 5.45
+R²: 0.8374
+MAPE: 7.68%
+
+Preparing features for spec: B53170
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: B53170
+Training samples: 16
+Model trained for B53170
+
+Top 5 important features:
+                 feature  importance
+4               Prod_Qty    0.297003
+19   Scrap_Rolling_Std_3    0.264077
+8         Stock_Coverage    0.089993
+18  Scrap_Rolling_Mean_3    0.076828
+20  Scrap_Rolling_Mean_6    0.059741
+
+=== Model Performance for B53170 ===
+RMSE: 2.68
+MAE: 2.03
+R²: 0.4757
+MAPE: 30.05%
+
+Preparing features for spec: B53570
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: B53570
+Training samples: 16
+Model trained for B53570
+
+Top 5 important features:
+      feature  importance
+0       Month         0.0
+1   Month_Sin         0.0
+26   Maker_XS         0.0
+25   Maker_HN         0.0
+24   Maker_DA         0.0
+
+=== Model Performance for B53570 ===
+RMSE: 0.00
+MAE: 0.00
+R²: 1.0000
+MAPE: 0.00%
+
+Preparing features for spec: B54770
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: B54770
+Training samples: 16
+Model trained for B54770
+
+Top 5 important features:
+      feature  importance
+0       Month         0.0
+1   Month_Sin         0.0
+26   Maker_XS         0.0
+25   Maker_HN         0.0
+24   Maker_DA         0.0
+
+=== Model Performance for B54770 ===
+RMSE: 0.00
+MAE: 0.00
+R²: 1.0000
+MAPE: 0.00%
+
+Preparing features for spec: B55140
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: B55140
+Training samples: 16
+Model trained for B55140
+
+Top 5 important features:
+                 feature  importance
+4               Prod_Qty    0.202837
+14           Scrap_Lag_3    0.134757
+7             Scrap_Rate    0.118914
+18  Scrap_Rolling_Mean_3    0.109846
+22          Scrap_Growth    0.100475
+
+=== Model Performance for B55140 ===
+RMSE: 35.88
+MAE: 30.69
+R²: -0.1700
+MAPE: 14.46%
+
+Preparing features for spec: B55340
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: B55340
+Training samples: 16
+Model trained for B55340
+
+Top 5 important features:
+                 feature  importance
+20  Scrap_Rolling_Mean_6    0.237880
+13           Scrap_Lag_2    0.200182
+4               Prod_Qty    0.114876
+22          Scrap_Growth    0.101514
+19   Scrap_Rolling_Std_3    0.093603
+
+=== Model Performance for B55340 ===
+RMSE: 14.85
+MAE: 8.81
+R²: 0.5394
+MAPE: 10.22%
+
+Preparing features for spec: B55540
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: B55540
+Training samples: 16
+Model trained for B55540
+
+Top 5 important features:
+      feature  importance
+0       Month         0.0
+1   Month_Sin         0.0
+26   Maker_XS         0.0
+25   Maker_HN         0.0
+24   Maker_DA         0.0
+
+=== Model Performance for B55540 ===
+RMSE: 0.00
+MAE: 0.00
+R²: 1.0000
+MAPE: 0.00%
+
+Preparing features for spec: B55945
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: B55945
+Training samples: 16
+Model trained for B55945
+
+Top 5 important features:
+                 feature  importance
+8         Stock_Coverage    0.273007
+19   Scrap_Rolling_Std_3    0.261924
+4               Prod_Qty    0.174607
+18  Scrap_Rolling_Mean_3    0.071804
+21   Scrap_Rolling_Std_6    0.053166
+
+=== Model Performance for B55945 ===
+RMSE: 2.90
+MAE: 2.25
+R²: 0.5251
+MAPE: 11.15%
+
+Preparing features for spec: BC0342
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BC0342
+Training samples: 16
+Model trained for BC0342
+
+Top 5 important features:
+           feature  importance
+22    Scrap_Growth    0.497412
+4         Prod_Qty    0.178251
+9      Order_Ratio    0.074157
+8   Stock_Coverage    0.052810
+15     Stock_Lag_1    0.029858
+
+=== Model Performance for BC0342 ===
+RMSE: 9.73
+MAE: 7.05
+R²: 0.7590
+MAPE: 17.31%
+
+Preparing features for spec: BC0440
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BC0440
+Training samples: 16
+Model trained for BC0440
+
+Top 5 important features:
+                 feature  importance
+4               Prod_Qty    0.293899
+18  Scrap_Rolling_Mean_3    0.159945
+5                  Cycle    0.087487
+15           Stock_Lag_1    0.074643
+2              Month_Cos    0.061516
+
+=== Model Performance for BC0440 ===
+RMSE: 2.43
+MAE: 1.27
+R²: 0.2807
+MAPE: 20.47%
+
+Preparing features for spec: BC06AP
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BC06AP
+Training samples: 16
+Model trained for BC06AP
+
+Top 5 important features:
+                feature  importance
+22         Scrap_Growth    0.229411
+4              Prod_Qty    0.142048
+15          Stock_Lag_1    0.118809
+19  Scrap_Rolling_Std_3    0.102507
+7            Scrap_Rate    0.091567
+
+=== Model Performance for BC06AP ===
+RMSE: 18.45
+MAE: 16.82
+R²: 0.4393
+MAPE: 12.02%
+
+Preparing features for spec: BC07AP
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BC07AP
+Training samples: 16
+Model trained for BC07AP
+
+Top 5 important features:
+        feature  importance
+4      Prod_Qty    0.237386
+0         Month    0.148770
+14  Scrap_Lag_3    0.111372
+12  Scrap_Lag_1    0.084977
+1     Month_Sin    0.063759
+
+=== Model Performance for BC07AP ===
+RMSE: 6.42
+MAE: 5.44
+R²: 0.8348
+MAPE: 13.30%
+
+Preparing features for spec: BC08AN
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BC08AN
+Training samples: 16
+Model trained for BC08AN
+
+Top 5 important features:
+                 feature  importance
+18  Scrap_Rolling_Mean_3    0.407119
+4               Prod_Qty    0.096852
+23           Prod_Growth    0.065709
+8         Stock_Coverage    0.063941
+16           Stock_Lag_2    0.055436
+
+=== Model Performance for BC08AN ===
+RMSE: 12.74
+MAE: 11.32
+R²: 0.5972
+MAPE: 38.88%
+
+Preparing features for spec: BC09AP
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BC09AP
+Training samples: 16
+Model trained for BC09AP
+
+Top 5 important features:
+           feature  importance
+5            Cycle    0.286526
+4         Prod_Qty    0.285720
+22    Scrap_Growth    0.145115
+12     Scrap_Lag_1    0.036992
+6   Adjusted_Stock    0.035222
+
+=== Model Performance for BC09AP ===
+RMSE: 16.57
+MAE: 11.90
+R²: 0.6733
+MAPE: 16.40%
+
+Preparing features for spec: BC10AN
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BC10AN
+Training samples: 16
+Model trained for BC10AN
+
+Top 5 important features:
+                 feature  importance
+4               Prod_Qty    0.341877
+8         Stock_Coverage    0.198261
+20  Scrap_Rolling_Mean_6    0.106292
+22          Scrap_Growth    0.044717
+0                  Month    0.042207
+
+=== Model Performance for BC10AN ===
+RMSE: 4.32
+MAE: 3.92
+R²: 0.7859
+MAPE: 8.22%
+
+Preparing features for spec: BC11AN
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BC11AN
+Training samples: 16
+Model trained for BC11AN
+
+Top 5 important features:
+      feature  importance
+0       Month         0.0
+1   Month_Sin         0.0
+26   Maker_XS         0.0
+25   Maker_HN         0.0
+24   Maker_DA         0.0
+
+=== Model Performance for BC11AN ===
+RMSE: 0.00
+MAE: 0.00
+R²: 1.0000
+MAPE: 0.00%
+
+Preparing features for spec: BC12BP
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BC12BP
+Training samples: 16
+Model trained for BC12BP
+
+Top 5 important features:
+                feature  importance
+5                 Cycle    0.162954
+22         Scrap_Growth    0.160244
+6        Adjusted_Stock    0.077420
+19  Scrap_Rolling_Std_3    0.075835
+8        Stock_Coverage    0.072747
+
+=== Model Performance for BC12BP ===
+RMSE: 8.01
+MAE: 5.20
+R²: -12.6854
+MAPE: 508.04%
+
+Preparing features for spec: BC17AP
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BC17AP
+Training samples: 16
+Model trained for BC17AP
+
+Top 5 important features:
+         feature  importance
+22  Scrap_Growth    0.211266
+4       Prod_Qty    0.192972
+1      Month_Sin    0.128703
+23   Prod_Growth    0.084954
+5          Cycle    0.067808
+
+=== Model Performance for BC17AP ===
+RMSE: 10.66
+MAE: 9.22
+R²: 0.6526
+MAPE: 339.26%
+
+Preparing features for spec: BC18AP
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BC18AP
+Training samples: 16
+Model trained for BC18AP
+
+Top 5 important features:
+                feature  importance
+8        Stock_Coverage    0.381491
+6        Adjusted_Stock    0.205271
+19  Scrap_Rolling_Std_3    0.086117
+12          Scrap_Lag_1    0.048834
+22         Scrap_Growth    0.048607
+
+=== Model Performance for BC18AP ===
+RMSE: 2.48
+MAE: 1.94
+R²: -0.4680
+MAPE: 87.64%
+
+Preparing features for spec: BD0150
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BD0150
+Training samples: 16
+Model trained for BD0150
+
+Top 5 important features:
+                 feature  importance
+21   Scrap_Rolling_Std_6    0.355145
+18  Scrap_Rolling_Mean_3    0.242232
+4               Prod_Qty    0.115349
+0                  Month    0.060245
+22          Scrap_Growth    0.049320
+
+=== Model Performance for BD0150 ===
+RMSE: 9.73
+MAE: 8.36
+R²: 0.0854
+MAPE: 12.67%
+
+Preparing features for spec: BD0350
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BD0350
+Training samples: 16
+Model trained for BD0350
+
+Top 5 important features:
+           feature  importance
+22    Scrap_Growth    0.274156
+4         Prod_Qty    0.175318
+8   Stock_Coverage    0.093765
+0            Month    0.087609
+6   Adjusted_Stock    0.061617
+
+=== Model Performance for BD0350 ===
+RMSE: 2.76
+MAE: 1.98
+R²: 0.8224
+MAPE: 23.28%
+
+Preparing features for spec: BD0570
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BD0570
+Training samples: 16
+Model trained for BD0570
+
+Top 5 important features:
+                 feature  importance
+4               Prod_Qty    0.270945
+8         Stock_Coverage    0.237643
+18  Scrap_Rolling_Mean_3    0.132637
+17           Stock_Lag_3    0.055947
+9            Order_Ratio    0.047040
+
+=== Model Performance for BD0570 ===
+RMSE: 6.90
+MAE: 6.63
+R²: -0.1560
+MAPE: 12.04%
+
+Preparing features for spec: BD0745
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BD0745
+Training samples: 16
+Model trained for BD0745
+
+Top 5 important features:
+                 feature  importance
+5                  Cycle    0.347453
+16           Stock_Lag_2    0.214314
+4               Prod_Qty    0.195388
+17           Stock_Lag_3    0.079023
+18  Scrap_Rolling_Mean_3    0.041332
+
+=== Model Performance for BD0745 ===
+RMSE: 12.19
+MAE: 6.74
+R²: 0.2945
+MAPE: 51.86%
+
+Preparing features for spec: BD0850
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BD0850
+Training samples: 16
+Model trained for BD0850
+
+Top 5 important features:
+                feature  importance
+22         Scrap_Growth    0.193229
+23          Prod_Growth    0.160614
+4              Prod_Qty    0.152251
+21  Scrap_Rolling_Std_6    0.137606
+8        Stock_Coverage    0.110520
+
+=== Model Performance for BD0850 ===
+RMSE: 13.19
+MAE: 12.10
+R²: -0.0174
+MAPE: 15.17%
+
+Preparing features for spec: BD0945
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BD0945
+Training samples: 16
+Model trained for BD0945
+
+Top 5 important features:
+          feature  importance
+6  Adjusted_Stock    0.597158
+1       Month_Sin    0.132925
+2       Month_Cos    0.091431
+3         Quarter    0.090362
+0           Month    0.088123
+
+=== Model Performance for BD0945 ===
+RMSE: 3.24
+MAE: 2.81
+R²: 0.7634
+MAPE: 58.37%
+
+Preparing features for spec: BD14AP
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BD14AP
+Training samples: 16
+Model trained for BD14AP
+
+Top 5 important features:
+                 feature  importance
+22          Scrap_Growth    0.264205
+4               Prod_Qty    0.246122
+18  Scrap_Rolling_Mean_3    0.122156
+8         Stock_Coverage    0.067479
+0                  Month    0.062888
+
+=== Model Performance for BD14AP ===
+RMSE: 3.91
+MAE: 3.72
+R²: 0.3267
+MAPE: 6.57%
+
+Preparing features for spec: BD16AN
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BD16AN
+Training samples: 16
+Model trained for BD16AN
+
+Top 5 important features:
+      feature  importance
+0       Month         0.0
+1   Month_Sin         0.0
+26   Maker_XS         0.0
+25   Maker_HN         0.0
+24   Maker_DA         0.0
+
+=== Model Performance for BD16AN ===
+RMSE: 0.00
+MAE: 0.00
+R²: 1.0000
+MAPE: 0.00%
+
+Preparing features for spec: BD18AP
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BD18AP
+Training samples: 16
+Model trained for BD18AP
+
+Top 5 important features:
+                 feature  importance
+22          Scrap_Growth    0.261033
+18  Scrap_Rolling_Mean_3    0.143320
+7             Scrap_Rate    0.129153
+20  Scrap_Rolling_Mean_6    0.074728
+1              Month_Sin    0.057534
+
+=== Model Performance for BD18AP ===
+RMSE: 3.20
+MAE: 2.49
+R²: 0.5238
+MAPE: 54.85%
+
+Preparing features for spec: BD20AN
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BD20AN
+Training samples: 16
+Model trained for BD20AN
+
+Top 5 important features:
+      feature  importance
+0       Month         0.0
+1   Month_Sin         0.0
+26   Maker_XS         0.0
+25   Maker_HN         0.0
+24   Maker_DA         0.0
+
+=== Model Performance for BD20AN ===
+RMSE: 0.00
+MAE: 0.00
+R²: 1.0000
+MAPE: 0.00%
+
+Preparing features for spec: BD21AN
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BD21AN
+Training samples: 16
+Model trained for BD21AN
+
+Top 5 important features:
+      feature  importance
+0       Month         0.0
+1   Month_Sin         0.0
+26   Maker_XS         0.0
+25   Maker_HN         0.0
+24   Maker_DA         0.0
+
+=== Model Performance for BD21AN ===
+RMSE: 0.00
+MAE: 0.00
+R²: 1.0000
+MAPE: 0.00%
+
+Preparing features for spec: BD23AN
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BD23AN
+Training samples: 16
+Model trained for BD23AN
+
+Top 5 important features:
+                 feature  importance
+4               Prod_Qty    0.231764
+13           Scrap_Lag_2    0.119203
+20  Scrap_Rolling_Mean_6    0.114963
+0                  Month    0.114114
+22          Scrap_Growth    0.089667
+
+=== Model Performance for BD23AN ===
+RMSE: 1.80
+MAE: 1.72
+R²: -1.7271
+MAPE: 70.94%
+
+Preparing features for spec: BD24AN
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BD24AN
+Training samples: 16
+Model trained for BD24AN
+
+Top 5 important features:
+      feature  importance
+0       Month         0.0
+1   Month_Sin         0.0
+26   Maker_XS         0.0
+25   Maker_HN         0.0
+24   Maker_DA         0.0
+
+=== Model Performance for BD24AN ===
+RMSE: 0.00
+MAE: 0.00
+R²: 1.0000
+MAPE: 0.00%
+
+Preparing features for spec: BD25AN
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BD25AN
+Training samples: 16
+Model trained for BD25AN
+
+Top 5 important features:
+                 feature  importance
+4               Prod_Qty    0.292800
+22          Scrap_Growth    0.130004
+8         Stock_Coverage    0.123350
+21   Scrap_Rolling_Std_6    0.113333
+18  Scrap_Rolling_Mean_3    0.108421
+
+=== Model Performance for BD25AN ===
+RMSE: 5.01
+MAE: 4.49
+R²: 0.7602
+MAPE: 17.49%
+
+Preparing features for spec: BD26AN
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BD26AN
+Training samples: 16
+Model trained for BD26AN
+
+Top 5 important features:
+                 feature  importance
+4               Prod_Qty    0.297998
+17           Stock_Lag_3    0.177855
+21   Scrap_Rolling_Std_6    0.164256
+19   Scrap_Rolling_Std_3    0.153645
+18  Scrap_Rolling_Mean_3    0.126568
+
+=== Model Performance for BD26AN ===
+RMSE: 80.66
+MAE: 72.60
+R²: -1.3237
+MAPE: 24.32%
+
+Preparing features for spec: BD28BP
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BD28BP
+Training samples: 16
+Model trained for BD28BP
+
+Top 5 important features:
+                 feature  importance
+13           Scrap_Lag_2    0.421710
+6         Adjusted_Stock    0.101885
+18  Scrap_Rolling_Mean_3    0.092058
+8         Stock_Coverage    0.077184
+19   Scrap_Rolling_Std_3    0.062538
+
+=== Model Performance for BD28BP ===
+RMSE: 3.46
+MAE: 2.49
+R²: 0.0000
+MAPE: 249.49%
+
+Preparing features for spec: BD29BP
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BD29BP
+Training samples: 16
+Model trained for BD29BP
+
+Top 5 important features:
+      feature  importance
+0       Month         0.0
+1   Month_Sin         0.0
+26   Maker_XS         0.0
+25   Maker_HN         0.0
+24   Maker_DA         0.0
+
+=== Model Performance for BD29BP ===
+RMSE: 0.00
+MAE: 0.00
+R²: 1.0000
+MAPE: 0.00%
+
+Preparing features for spec: BD33AP
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BD33AP
+Training samples: 16
+Model trained for BD33AP
+
+Top 5 important features:
+                 feature  importance
+20  Scrap_Rolling_Mean_6    0.347078
+4               Prod_Qty    0.226957
+22          Scrap_Growth    0.141813
+19   Scrap_Rolling_Std_3    0.063064
+0                  Month    0.031257
+
+=== Model Performance for BD33AP ===
+RMSE: 7.15
+MAE: 5.26
+R²: 0.5769
+MAPE: 7.73%
+
+Preparing features for spec: BD35AP
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BD35AP
+Training samples: 16
+Model trained for BD35AP
+
+Top 5 important features:
+      feature  importance
+0       Month         0.0
+1   Month_Sin         0.0
+26   Maker_XS         0.0
+25   Maker_HN         0.0
+24   Maker_DA         0.0
+
+=== Model Performance for BD35AP ===
+RMSE: 0.00
+MAE: 0.00
+R²: 1.0000
+MAPE: 0.00%
+
+Preparing features for spec: BD36AP
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BD36AP
+Training samples: 16
+Model trained for BD36AP
+
+Top 5 important features:
+                 feature  importance
+4               Prod_Qty    0.207963
+23           Prod_Growth    0.168012
+19   Scrap_Rolling_Std_3    0.115839
+18  Scrap_Rolling_Mean_3    0.103185
+21   Scrap_Rolling_Std_6    0.094834
+
+=== Model Performance for BD36AP ===
+RMSE: 2.82
+MAE: 2.54
+R²: 0.6707
+MAPE: 185.43%
+
+Preparing features for spec: BD37AI
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BD37AI
+Training samples: 16
+Model trained for BD37AI
+
+Top 5 important features:
+                 feature  importance
+16           Stock_Lag_2    0.398709
+18  Scrap_Rolling_Mean_3    0.154593
+4               Prod_Qty    0.130791
+12           Scrap_Lag_1    0.051220
+0                  Month    0.050046
+
+=== Model Performance for BD37AI ===
+RMSE: 12.79
+MAE: 11.16
+R²: 0.6282
+MAPE: 17.18%
+
+Preparing features for spec: BD40AI
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BD40AI
+Training samples: 16
+Model trained for BD40AI
+
+Top 5 important features:
+                 feature  importance
+4               Prod_Qty    0.343154
+18  Scrap_Rolling_Mean_3    0.155881
+22          Scrap_Growth    0.114982
+9            Order_Ratio    0.096694
+8         Stock_Coverage    0.051948
+
+=== Model Performance for BD40AI ===
+RMSE: 22.42
+MAE: 15.72
+R²: -0.1546
+MAPE: 13.09%
+
+Preparing features for spec: BD44AI
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BD44AI
+Training samples: 16
+Model trained for BD44AI
+
+Top 5 important features:
+                feature  importance
+5                 Cycle    0.339450
+4              Prod_Qty    0.292029
+8        Stock_Coverage    0.097260
+19  Scrap_Rolling_Std_3    0.073172
+15          Stock_Lag_1    0.044348
+
+=== Model Performance for BD44AI ===
+RMSE: 0.00
+MAE: 0.00
+R²: 0.0000
+MAPE: 0.42%
+
+Preparing features for spec: BD55BI
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BD55BI
+Training samples: 16
+Model trained for BD55BI
+
+Top 5 important features:
+                 feature  importance
+4               Prod_Qty    0.183458
+12           Scrap_Lag_1    0.094668
+19   Scrap_Rolling_Std_3    0.093692
+8         Stock_Coverage    0.090014
+18  Scrap_Rolling_Mean_3    0.084162
+
+=== Model Performance for BD55BI ===
+RMSE: 5.75
+MAE: 4.45
+R²: 0.4509
+MAPE: 280.32%
+
+Preparing features for spec: BE0145
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BE0145
+Training samples: 16
+Model trained for BE0145
+
+Top 5 important features:
+                 feature  importance
+20  Scrap_Rolling_Mean_6    0.325966
+18  Scrap_Rolling_Mean_3    0.190126
+9            Order_Ratio    0.064298
+16           Stock_Lag_2    0.061107
+12           Scrap_Lag_1    0.056096
+
+=== Model Performance for BE0145 ===
+RMSE: 38.97
+MAE: 30.52
+R²: 0.3286
+MAPE: 15.58%
+
+Preparing features for spec: BE0245
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BE0245
+Training samples: 16
+Model trained for BE0245
+
+Top 5 important features:
+                 feature  importance
+4               Prod_Qty    0.238321
+18  Scrap_Rolling_Mean_3    0.203308
+20  Scrap_Rolling_Mean_6    0.187501
+8         Stock_Coverage    0.118253
+16           Stock_Lag_2    0.064387
+
+=== Model Performance for BE0245 ===
+RMSE: 5.71
+MAE: 5.32
+R²: 0.8837
+MAPE: 13.09%
+
+Preparing features for spec: BE0345
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BE0345
+Training samples: 16
+Model trained for BE0345
+
+Top 5 important features:
+          feature  importance
+4        Prod_Qty    0.311896
+5           Cycle    0.277722
+6  Adjusted_Stock    0.062643
+2       Month_Cos    0.049688
+0           Month    0.048965
+
+=== Model Performance for BE0345 ===
+RMSE: 1.74
+MAE: 0.97
+R²: -3.0196
+MAPE: 39.86%
+
+Preparing features for spec: BE0445
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BE0445
+Training samples: 16
+Model trained for BE0445
+
+Top 5 important features:
+      feature  importance
+0       Month         0.0
+1   Month_Sin         0.0
+26   Maker_XS         0.0
+25   Maker_HN         0.0
+24   Maker_DA         0.0
+
+=== Model Performance for BE0445 ===
+RMSE: 0.00
+MAE: 0.00
+R²: 1.0000
+MAPE: 0.00%
+
+Preparing features for spec: BE0545
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BE0545
+Training samples: 16
+Model trained for BE0545
+
+Top 5 important features:
+                 feature  importance
+18  Scrap_Rolling_Mean_3    0.196304
+17           Stock_Lag_3    0.173787
+16           Stock_Lag_2    0.131609
+19   Scrap_Rolling_Std_3    0.128432
+15           Stock_Lag_1    0.105592
+
+=== Model Performance for BE0545 ===
+RMSE: 1.80
+MAE: 1.17
+R²: 0.0000
+MAPE: 116.84%
+
+Preparing features for spec: BE12BP
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BE12BP
+Training samples: 16
+Model trained for BE12BP
+
+Top 5 important features:
+           feature  importance
+4         Prod_Qty    0.347855
+6   Adjusted_Stock    0.180128
+5            Cycle    0.153831
+7       Scrap_Rate    0.090336
+17     Stock_Lag_3    0.087090
+
+=== Model Performance for BE12BP ===
+RMSE: 0.52
+MAE: 0.46
+R²: -0.4148
+MAPE: 42.09%
+
+Preparing features for spec: BE15BP
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BE15BP
+Training samples: 16
+Model trained for BE15BP
+
+Top 5 important features:
+                 feature  importance
+17           Stock_Lag_3    0.448780
+4               Prod_Qty    0.207041
+22          Scrap_Growth    0.079123
+18  Scrap_Rolling_Mean_3    0.061078
+21   Scrap_Rolling_Std_6    0.042161
+
+=== Model Performance for BE15BP ===
+RMSE: 4.07
+MAE: 3.56
+R²: 0.6788
+MAPE: 91.39%
+
+Preparing features for spec: BE16AP
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BE16AP
+Training samples: 16
+Model trained for BE16AP
+
+Top 5 important features:
+                 feature  importance
+8         Stock_Coverage    0.203997
+22          Scrap_Growth    0.136551
+4               Prod_Qty    0.117582
+21   Scrap_Rolling_Std_6    0.098054
+18  Scrap_Rolling_Mean_3    0.082303
+
+=== Model Performance for BE16AP ===
+RMSE: 12.49
+MAE: 10.22
+R²: 0.6715
+MAPE: 11.00%
+
+Preparing features for spec: BE20AN
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BE20AN
+Training samples: 16
+Model trained for BE20AN
+
+Top 5 important features:
+                feature  importance
+4              Prod_Qty    0.243736
+7            Scrap_Rate    0.230814
+19  Scrap_Rolling_Std_3    0.112082
+5                 Cycle    0.068396
+21  Scrap_Rolling_Std_6    0.065244
+
+=== Model Performance for BE20AN ===
+RMSE: 5.19
+MAE: 4.91
+R²: -0.3686
+MAPE: 104.48%
+
+Preparing features for spec: BE26AN
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BE26AN
+Training samples: 16
+Model trained for BE26AN
+
+Top 5 important features:
+      feature  importance
+0       Month         0.0
+1   Month_Sin         0.0
+26   Maker_XS         0.0
+25   Maker_HN         0.0
+24   Maker_DA         0.0
+
+=== Model Performance for BE26AN ===
+RMSE: 0.00
+MAE: 0.00
+R²: 1.0000
+MAPE: 0.00%
+
+Preparing features for spec: BE29AP
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BE29AP
+Training samples: 16
+Model trained for BE29AP
+
+Top 5 important features:
+                 feature  importance
+18  Scrap_Rolling_Mean_3    0.483197
+2              Month_Cos    0.244527
+4               Prod_Qty    0.097945
+8         Stock_Coverage    0.042655
+0                  Month    0.035059
+
+=== Model Performance for BE29AP ===
+RMSE: 2.51
+MAE: 2.27
+R²: 0.9187
+MAPE: 3.97%
+
+Preparing features for spec: BE40AP
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BE40AP
+Training samples: 16
+Model trained for BE40AP
+
+Top 5 important features:
+        feature  importance
+1     Month_Sin    0.249677
+17  Stock_Lag_3    0.223866
+2     Month_Cos    0.217339
+0         Month    0.159772
+3       Quarter    0.149347
+
+=== Model Performance for BE40AP ===
+RMSE: 0.00
+MAE: 0.00
+R²: 1.0000
+MAPE: 0.00%
+
+Preparing features for spec: BE43AI
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BE43AI
+Training samples: 16
+Model trained for BE43AI
+
+Top 5 important features:
+                 feature  importance
+6         Adjusted_Stock    0.295331
+4               Prod_Qty    0.250564
+1              Month_Sin    0.072186
+18  Scrap_Rolling_Mean_3    0.054332
+22          Scrap_Growth    0.046487
+
+=== Model Performance for BE43AI ===
+RMSE: 13.41
+MAE: 11.94
+R²: -3.1160
+MAPE: 20.11%
+
+Preparing features for spec: BE44AI
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BE44AI
+Training samples: 16
+Model trained for BE44AI
+
+Top 5 important features:
+                 feature  importance
+17           Stock_Lag_3    0.251538
+4               Prod_Qty    0.181857
+20  Scrap_Rolling_Mean_6    0.134777
+18  Scrap_Rolling_Mean_3    0.069838
+8         Stock_Coverage    0.058281
+
+=== Model Performance for BE44AI ===
+RMSE: 27.42
+MAE: 21.16
+R²: -6.6331
+MAPE: 9.44%
+
+Preparing features for spec: BE45AI
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BE45AI
+Training samples: 16
+Model trained for BE45AI
+
+Top 5 important features:
+                 feature  importance
+18  Scrap_Rolling_Mean_3    0.398618
+5                  Cycle    0.134860
+7             Scrap_Rate    0.103669
+22          Scrap_Growth    0.072034
+4               Prod_Qty    0.068353
+
+=== Model Performance for BE45AI ===
+RMSE: 11.41
+MAE: 9.53
+R²: 0.3940
+MAPE: 8.18%
+
+Preparing features for spec: BE46AI
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BE46AI
+Training samples: 16
+Model trained for BE46AI
+
+Top 5 important features:
+                 feature  importance
+4               Prod_Qty    0.187884
+18  Scrap_Rolling_Mean_3    0.109018
+12           Scrap_Lag_1    0.096936
+7             Scrap_Rate    0.092183
+20  Scrap_Rolling_Mean_6    0.085221
+
+=== Model Performance for BE46AI ===
+RMSE: 28.71
+MAE: 27.01
+R²: 0.2433
+MAPE: 10.64%
+
+Preparing features for spec: BE49AI
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BE49AI
+Training samples: 16
+Model trained for BE49AI
+
+Top 5 important features:
+                 feature  importance
+7             Scrap_Rate    0.286404
+18  Scrap_Rolling_Mean_3    0.212294
+4               Prod_Qty    0.119417
+20  Scrap_Rolling_Mean_6    0.118451
+8         Stock_Coverage    0.063867
+
+=== Model Performance for BE49AI ===
+RMSE: 3.98
+MAE: 2.63
+R²: 0.3954
+MAPE: 72.52%
+
+Preparing features for spec: BG0145
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BG0145
+Training samples: 16
+Model trained for BG0145
+
+Top 5 important features:
+                 feature  importance
+4               Prod_Qty    0.371160
+8         Stock_Coverage    0.137568
+22          Scrap_Growth    0.080871
+20  Scrap_Rolling_Mean_6    0.080185
+2              Month_Cos    0.049996
+
+=== Model Performance for BG0145 ===
+RMSE: 20.11
+MAE: 13.48
+R²: 0.4940
+MAPE: 21.09%
+
+Preparing features for spec: BG02BP
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BG02BP
+Training samples: 16
+Model trained for BG02BP
+
+Top 5 important features:
+           feature  importance
+4         Prod_Qty    0.194810
+16     Stock_Lag_2    0.151981
+5            Cycle    0.115303
+10  Total_Capacity    0.105422
+7       Scrap_Rate    0.089940
+
+=== Model Performance for BG02BP ===
+RMSE: 3.08
+MAE: 1.66
+R²: 0.4950
+MAPE: 26.13%
+
+Preparing features for spec: BG03BV
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BG03BV
+Training samples: 16
+Model trained for BG03BV
+
+Top 5 important features:
+           feature  importance
+17     Stock_Lag_3    0.285411
+4         Prod_Qty    0.180509
+6   Adjusted_Stock    0.127883
+23     Prod_Growth    0.098334
+14     Scrap_Lag_3    0.048987
+
+=== Model Performance for BG03BV ===
+RMSE: 4.17
+MAE: 3.62
+R²: -0.9280
+MAPE: 14.54%
+
+Preparing features for spec: BG0450
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BG0450
+Training samples: 16
+Model trained for BG0450
+
+Top 5 important features:
+                 feature  importance
+20  Scrap_Rolling_Mean_6    0.238691
+18  Scrap_Rolling_Mean_3    0.218263
+4               Prod_Qty    0.184433
+12           Scrap_Lag_1    0.119115
+19   Scrap_Rolling_Std_3    0.027882
+
+=== Model Performance for BG0450 ===
+RMSE: 9.47
+MAE: 8.32
+R²: 0.4043
+MAPE: 32.82%
+
+Preparing features for spec: BG05BP
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BG05BP
+Training samples: 16
+Model trained for BG05BP
+
+Top 5 important features:
+                 feature  importance
+4               Prod_Qty    0.261037
+23           Prod_Growth    0.117954
+20  Scrap_Rolling_Mean_6    0.102102
+22          Scrap_Growth    0.077732
+17           Stock_Lag_3    0.066698
+
+=== Model Performance for BG05BP ===
+RMSE: 5.40
+MAE: 4.46
+R²: 0.7532
+MAPE: 9.12%
+
+Preparing features for spec: BG06BP
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BG06BP
+Training samples: 16
+Model trained for BG06BP
+
+Top 5 important features:
+           feature  importance
+4         Prod_Qty    0.258571
+6   Adjusted_Stock    0.201148
+9      Order_Ratio    0.168345
+16     Stock_Lag_2    0.135960
+17     Stock_Lag_3    0.045466
+
+=== Model Performance for BG06BP ===
+RMSE: 4.78
+MAE: 4.39
+R²: -1.6076
+MAPE: 62.26%
+
+Preparing features for spec: BG07BP
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BG07BP
+Training samples: 16
+Model trained for BG07BP
+
+Top 5 important features:
+                 feature  importance
+18  Scrap_Rolling_Mean_3    0.384774
+4               Prod_Qty    0.200114
+22          Scrap_Growth    0.136179
+14           Scrap_Lag_3    0.061352
+6         Adjusted_Stock    0.033582
+
+=== Model Performance for BG07BP ===
+RMSE: 14.80
+MAE: 9.35
+R²: 0.4890
+MAPE: 69.68%
+
+Preparing features for spec: BG08BP
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BG08BP
+Training samples: 16
+Model trained for BG08BP
+
+Top 5 important features:
+                 feature  importance
+4               Prod_Qty    0.262049
+13           Scrap_Lag_2    0.156009
+5                  Cycle    0.137305
+17           Stock_Lag_3    0.084219
+20  Scrap_Rolling_Mean_6    0.072843
+
+=== Model Performance for BG08BP ===
+RMSE: 12.83
+MAE: 11.17
+R²: 0.4605
+MAPE: 94.73%
+
+Preparing features for spec: BG14BP
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BG14BP
+Training samples: 16
+Model trained for BG14BP
+
+Top 5 important features:
+                 feature  importance
+19   Scrap_Rolling_Std_3    0.307710
+18  Scrap_Rolling_Mean_3    0.161344
+20  Scrap_Rolling_Mean_6    0.108852
+6         Adjusted_Stock    0.089716
+0                  Month    0.088561
+
+=== Model Performance for BG14BP ===
+RMSE: 0.01
+MAE: 0.01
+R²: 0.0000
+MAPE: 0.63%
+
+Preparing features for spec: BG22BP
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BG22BP
+Training samples: 16
+Model trained for BG22BP
+
+Top 5 important features:
+           feature  importance
+22    Scrap_Growth    0.318045
+4         Prod_Qty    0.097878
+16     Stock_Lag_2    0.095835
+8   Stock_Coverage    0.092156
+9      Order_Ratio    0.072574
+
+=== Model Performance for BG22BP ===
+RMSE: 14.91
+MAE: 11.65
+R²: 0.0840
+MAPE: 34.03%
+
+Preparing features for spec: BJ01BP
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BJ01BP
+Training samples: 16
+Model trained for BJ01BP
+
+Top 5 important features:
+                 feature  importance
+8         Stock_Coverage    0.420896
+4               Prod_Qty    0.150824
+5                  Cycle    0.093880
+0                  Month    0.064233
+18  Scrap_Rolling_Mean_3    0.053184
+
+=== Model Performance for BJ01BP ===
+RMSE: 21.52
+MAE: 18.45
+R²: -3.7169
+MAPE: 74.47%
+
+Preparing features for spec: BJ03B9
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BJ03B9
+Training samples: 16
+Model trained for BJ03B9
+
+Top 5 important features:
+      feature  importance
+0       Month         0.0
+1   Month_Sin         0.0
+26   Maker_XS         0.0
+25   Maker_HN         0.0
+24   Maker_DA         0.0
+
+=== Model Performance for BJ03B9 ===
+RMSE: 0.00
+MAE: 0.00
+R²: 1.0000
+MAPE: 0.00%
+
+Preparing features for spec: BJ03BP
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BJ03BP
+Training samples: 16
+Model trained for BJ03BP
+
+Top 5 important features:
+        feature  importance
+16  Stock_Lag_2    0.214957
+1     Month_Sin    0.131510
+2     Month_Cos    0.125688
+0         Month    0.091194
+15  Stock_Lag_1    0.087931
+
+=== Model Performance for BJ03BP ===
+RMSE: 7.43
+MAE: 4.82
+R²: -0.6909
+MAPE: 51.47%
+
+Preparing features for spec: BJ0850
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BJ0850
+Training samples: 16
+Model trained for BJ0850
+
+Top 5 important features:
+        feature  importance
+7    Scrap_Rate    0.435286
+5         Cycle    0.180427
+4      Prod_Qty    0.172350
+0         Month    0.040163
+12  Scrap_Lag_1    0.031869
+
+=== Model Performance for BJ0850 ===
+RMSE: 1.51
+MAE: 0.85
+R²: -0.3590
+MAPE: 29.16%
+
+Preparing features for spec: BJ14BP
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BJ14BP
+Training samples: 16
+Model trained for BJ14BP
+
+Top 5 important features:
+                 feature  importance
+19   Scrap_Rolling_Std_3    0.200905
+21   Scrap_Rolling_Std_6    0.154204
+18  Scrap_Rolling_Mean_3    0.152447
+20  Scrap_Rolling_Mean_6    0.099869
+1              Month_Sin    0.084628
+
+=== Model Performance for BJ14BP ===
+RMSE: 1.00
+MAE: 0.52
+R²: -0.3344
+MAPE: 18.37%
+
+Preparing features for spec: BJ23BI
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BJ23BI
+Training samples: 16
+Model trained for BJ23BI
+
+Top 5 important features:
+                 feature  importance
+8         Stock_Coverage    0.265204
+1              Month_Sin    0.191229
+15           Stock_Lag_1    0.121486
+18  Scrap_Rolling_Mean_3    0.092747
+0                  Month    0.073353
+
+=== Model Performance for BJ23BI ===
+RMSE: 7.49
+MAE: 5.40
+R²: -1.0382
+MAPE: 77.01%
+
+============================================================
+Training completed: 80/80 models trained
+============================================================
+
+Models trained: 80 specs
+
+================================================================================
+PREDICTING SEPTEMBER 2025
+================================================================================
+
+Predictions made: 80 specs
+
+================================================================================
+EXTRACTING ACTUAL SEPTEMBER DATA
+================================================================================
+
+Actual data extracted: 80 specs
+
+================================================================================
+CALCULATING METRICS
+================================================================================
+
+Metrics calculated for 51 specs
+
+================================================================================
+SEPTEMBER 2025 BACKTEST REPORT
+================================================================================
+
+--------------------------------------------------------------------------------
+OVERALL PERFORMANCE
+--------------------------------------------------------------------------------
+Total Specs Evaluated: 51
+
+Scrap Prediction Accuracy:
+  RMSE: 14.90 EA
+  MAE: 11.77 EA
+  MAPE: 47.53%
+  R²: 0.9304
+
+Box Prediction Accuracy:
+  Box MAE: 0.45 boxes
+  Perfect Predictions: 30/51 (58.8%)
+
+--------------------------------------------------------------------------------
+PERFORMANCE BY MAKER
+--------------------------------------------------------------------------------
+
+HN:
+  Specs: 12
+  RMSE: 10.52 EA
+  MAPE: 73.06%
+  Box MAE: 0.25 boxes
+
+DA:
+  Specs: 15
+  RMSE: 14.91 EA
+  MAPE: 51.56%
+  Box MAE: 0.27 boxes
+
+XS:
+  Specs: 23
+  RMSE: 16.95 EA
+  MAPE: 29.49%
+  Box MAE: 0.70 boxes
+
+--------------------------------------------------------------------------------
+TOP 10 BEST PREDICTIONS (by % Error)
+--------------------------------------------------------------------------------
+
+BC09AP (HN):
+  Actual: 55 EA (3 boxes)
+  Predicted: 55 EA (3 boxes)
+  Error: 0.6%
+
+BC0342 (XS):
+  Actual: 20 EA (1 boxes)
+  Predicted: 20 EA (1 boxes)
+  Error: 2.2%
+
+BE16AP (XS):
+  Actual: 99 EA (7 boxes)
+  Predicted: 96 EA (7 boxes)
+  Error: 2.6%
+
+BE44AI (DA):
+  Actual: 198 EA (6 boxes)
+  Predicted: 206 EA (6 boxes)
+  Error: 4.1%
+
+BD0150 (XS):
+  Actual: 54 EA (3 boxes)
+  Predicted: 58 EA (3 boxes)
+  Error: 6.7%
+
+B52750 (XS):
+  Actual: 86 EA (6 boxes)
+  Predicted: 96 EA (7 boxes)
+  Error: 12.2%
+
+BE46AI (XS):
+  Actual: 215 EA (11 boxes)
+  Predicted: 242 EA (13 boxes)
+  Error: 12.4%
+
+BE0145 (XS):
+  Actual: 134 EA (7 boxes)
+  Predicted: 151 EA (8 boxes)
+  Error: 12.5%
+
+BD0570 (DA):
+  Actual: 56 EA (4 boxes)
+  Predicted: 48 EA (3 boxes)
+  Error: 13.7%
+
+BE45AI (DA):
+  Actual: 146 EA (5 boxes)
+  Predicted: 124 EA (5 boxes)
+  Error: 14.8%
+
+--------------------------------------------------------------------------------
+TOP 10 WORST PREDICTIONS (by % Error)
+--------------------------------------------------------------------------------
+
+BG07BP (HN):
+  Actual: 3 EA (1 boxes)
+  Predicted: 15 EA (1 boxes)
+  Error: 405.8%
+
+BD18AP (DA):
+  Actual: 2 EA (1 boxes)
+  Predicted: 7 EA (1 boxes)
+  Error: 245.1%
+
+B53170 (XS):
+  Actual: 5 EA (1 boxes)
+  Predicted: 11 EA (2 boxes)
+  Error: 125.0%
+
+BE20AN (nan):
+  Actual: 7 EA (0 boxes)
+  Predicted: 14 EA (0 boxes)
+  Error: 95.3%
+
+BG0450 (DA):
+  Actual: 18 EA (1 boxes)
+  Predicted: 33 EA (2 boxes)
+  Error: 85.3%
+
+BD23AN (DA):
+  Actual: 2 EA (1 boxes)
+  Predicted: 4 EA (1 boxes)
+  Error: 84.7%
+
+BC18AP (HN):
+  Actual: 7 EA (1 boxes)
+  Predicted: 1 EA (1 boxes)
+  Error: 79.2%
+
+BC08AN (XS):
+  Actual: 25 EA (1 boxes)
+  Predicted: 44 EA (2 boxes)
+  Error: 75.4%
+
+BD37AI (XS):
+  Actual: 35 EA (2 boxes)
+  Predicted: 60 EA (4 boxes)
+  Error: 71.9%
+
+BD0945 (HN):
+  Actual: 30 EA (1 boxes)
+  Predicted: 10 EA (1 boxes)
+  Error: 67.4%
+
+--------------------------------------------------------------------------------
+ERROR DISTRIBUTION
+--------------------------------------------------------------------------------
+Excellent (<10% error): 5 specs
+Good (10-20% error): 14 specs
+Fair (20-30% error): 8 specs
+Poor (>30% error): 24 specs
+
+================================================================================
+
+Detailed results exported to: test/backtest_september_results_20251021_224730.csv
+Summary report exported to: test/backtest_september_summary_20251021_224730.txt
+
+================================================================================
+BACKTEST COMPLETED!
+================================================================================
+
+✓ Backtest completed successfully
+
+================================================================================
+                    TEST 2: ORDER COMPARISON SEPTEMBER 2025                     
+================================================================================
+Comparing ML order recommendations vs actual orders
+
+================================================================================
+ORDER COMPARISON - SEPTEMBER 2025
+================================================================================
+
+================================================================================
+PREPARING DATA
+================================================================================
+Loading data from Bladder Machine Learning - Complete.csv...
+Data loaded: 1680 rows, 16 columns
+Cleaning data...
+Data cleaned: 1680 rows
+Calculating onboarding stock...
+Onboarding stock calculated
+
+=== Data Summary ===
+Total records: 1680
+Date range: 1/2024 - 12/2025
+Total specs: 80
+Makers: ['XS', 'HN', 'DA']
+
+=== Feature Engineering ===
+Creating time features...
+Creating ratio features...
+Creating maker features...
+Total features created: 30
+Training data: 1600 rows
+Test data: 80 rows
+
+================================================================================
+TRAINING MODELS
+================================================================================
+
+============================================================
+Training models for 80 specs
+============================================================
+
+Preparing features for spec: B40740
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: B40740
+Training samples: 16
+Model trained for B40740
+
+Top 5 important features:
+      feature  importance
+0       Month         0.0
+1   Month_Sin         0.0
+26   Maker_XS         0.0
+25   Maker_HN         0.0
+24   Maker_DA         0.0
+
+=== Model Performance for B40740 ===
+RMSE: 0.00
+MAE: 0.00
+R²: 1.0000
+MAPE: 0.00%
+
+Preparing features for spec: B43540
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: B43540
+Training samples: 16
+Model trained for B43540
+
+Top 5 important features:
+      feature  importance
+0       Month         0.0
+1   Month_Sin         0.0
+26   Maker_XS         0.0
+25   Maker_HN         0.0
+24   Maker_DA         0.0
+
+=== Model Performance for B43540 ===
+RMSE: 0.00
+MAE: 0.00
+R²: 1.0000
+MAPE: 0.00%
+
+Preparing features for spec: B43740
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: B43740
+Training samples: 16
+Model trained for B43740
+
+Top 5 important features:
+      feature  importance
+0       Month         0.0
+1   Month_Sin         0.0
+26   Maker_XS         0.0
+25   Maker_HN         0.0
+24   Maker_DA         0.0
+
+=== Model Performance for B43740 ===
+RMSE: 0.00
+MAE: 0.00
+R²: 1.0000
+MAPE: 0.00%
+
+Preparing features for spec: B50750
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: B50750
+Training samples: 16
+Model trained for B50750
+
+Top 5 important features:
+                feature  importance
+6        Adjusted_Stock    0.315982
+4              Prod_Qty    0.239277
+19  Scrap_Rolling_Std_3    0.135691
+23          Prod_Growth    0.061273
+8        Stock_Coverage    0.055012
+
+=== Model Performance for B50750 ===
+RMSE: 5.93
+MAE: 5.34
+R²: 0.1425
+MAPE: 17.70%
+
+Preparing features for spec: B52750
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: B52750
+Training samples: 16
+Model trained for B52750
+
+Top 5 important features:
+                 feature  importance
+4               Prod_Qty    0.275389
+8         Stock_Coverage    0.228260
+2              Month_Cos    0.115471
+22          Scrap_Growth    0.109601
+18  Scrap_Rolling_Mean_3    0.062762
+
+=== Model Performance for B52750 ===
+RMSE: 7.21
+MAE: 5.45
+R²: 0.8374
+MAPE: 7.68%
+
+Preparing features for spec: B53170
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: B53170
+Training samples: 16
+Model trained for B53170
+
+Top 5 important features:
+                 feature  importance
+4               Prod_Qty    0.297003
+19   Scrap_Rolling_Std_3    0.264077
+8         Stock_Coverage    0.089993
+18  Scrap_Rolling_Mean_3    0.076828
+20  Scrap_Rolling_Mean_6    0.059741
+
+=== Model Performance for B53170 ===
+RMSE: 2.68
+MAE: 2.03
+R²: 0.4757
+MAPE: 30.05%
+
+Preparing features for spec: B53570
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: B53570
+Training samples: 16
+Model trained for B53570
+
+Top 5 important features:
+      feature  importance
+0       Month         0.0
+1   Month_Sin         0.0
+26   Maker_XS         0.0
+25   Maker_HN         0.0
+24   Maker_DA         0.0
+
+=== Model Performance for B53570 ===
+RMSE: 0.00
+MAE: 0.00
+R²: 1.0000
+MAPE: 0.00%
+
+Preparing features for spec: B54770
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: B54770
+Training samples: 16
+Model trained for B54770
+
+Top 5 important features:
+      feature  importance
+0       Month         0.0
+1   Month_Sin         0.0
+26   Maker_XS         0.0
+25   Maker_HN         0.0
+24   Maker_DA         0.0
+
+=== Model Performance for B54770 ===
+RMSE: 0.00
+MAE: 0.00
+R²: 1.0000
+MAPE: 0.00%
+
+Preparing features for spec: B55140
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: B55140
+Training samples: 16
+Model trained for B55140
+
+Top 5 important features:
+                 feature  importance
+4               Prod_Qty    0.202837
+14           Scrap_Lag_3    0.134757
+7             Scrap_Rate    0.118914
+18  Scrap_Rolling_Mean_3    0.109846
+22          Scrap_Growth    0.100475
+
+=== Model Performance for B55140 ===
+RMSE: 35.88
+MAE: 30.69
+R²: -0.1700
+MAPE: 14.46%
+
+Preparing features for spec: B55340
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: B55340
+Training samples: 16
+Model trained for B55340
+
+Top 5 important features:
+                 feature  importance
+20  Scrap_Rolling_Mean_6    0.237880
+13           Scrap_Lag_2    0.200182
+4               Prod_Qty    0.114876
+22          Scrap_Growth    0.101514
+19   Scrap_Rolling_Std_3    0.093603
+
+=== Model Performance for B55340 ===
+RMSE: 14.85
+MAE: 8.81
+R²: 0.5394
+MAPE: 10.22%
+
+Preparing features for spec: B55540
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: B55540
+Training samples: 16
+Model trained for B55540
+
+Top 5 important features:
+      feature  importance
+0       Month         0.0
+1   Month_Sin         0.0
+26   Maker_XS         0.0
+25   Maker_HN         0.0
+24   Maker_DA         0.0
+
+=== Model Performance for B55540 ===
+RMSE: 0.00
+MAE: 0.00
+R²: 1.0000
+MAPE: 0.00%
+
+Preparing features for spec: B55945
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: B55945
+Training samples: 16
+Model trained for B55945
+
+Top 5 important features:
+                 feature  importance
+8         Stock_Coverage    0.273007
+19   Scrap_Rolling_Std_3    0.261924
+4               Prod_Qty    0.174607
+18  Scrap_Rolling_Mean_3    0.071804
+21   Scrap_Rolling_Std_6    0.053166
+
+=== Model Performance for B55945 ===
+RMSE: 2.90
+MAE: 2.25
+R²: 0.5251
+MAPE: 11.15%
+
+Preparing features for spec: BC0342
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BC0342
+Training samples: 16
+Model trained for BC0342
+
+Top 5 important features:
+           feature  importance
+22    Scrap_Growth    0.497412
+4         Prod_Qty    0.178251
+9      Order_Ratio    0.074157
+8   Stock_Coverage    0.052810
+15     Stock_Lag_1    0.029858
+
+=== Model Performance for BC0342 ===
+RMSE: 9.73
+MAE: 7.05
+R²: 0.7590
+MAPE: 17.31%
+
+Preparing features for spec: BC0440
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BC0440
+Training samples: 16
+Model trained for BC0440
+
+Top 5 important features:
+                 feature  importance
+4               Prod_Qty    0.293899
+18  Scrap_Rolling_Mean_3    0.159945
+5                  Cycle    0.087487
+15           Stock_Lag_1    0.074643
+2              Month_Cos    0.061516
+
+=== Model Performance for BC0440 ===
+RMSE: 2.43
+MAE: 1.27
+R²: 0.2807
+MAPE: 20.47%
+
+Preparing features for spec: BC06AP
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BC06AP
+Training samples: 16
+Model trained for BC06AP
+
+Top 5 important features:
+                feature  importance
+22         Scrap_Growth    0.229411
+4              Prod_Qty    0.142048
+15          Stock_Lag_1    0.118809
+19  Scrap_Rolling_Std_3    0.102507
+7            Scrap_Rate    0.091567
+
+=== Model Performance for BC06AP ===
+RMSE: 18.45
+MAE: 16.82
+R²: 0.4393
+MAPE: 12.02%
+
+Preparing features for spec: BC07AP
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BC07AP
+Training samples: 16
+Model trained for BC07AP
+
+Top 5 important features:
+        feature  importance
+4      Prod_Qty    0.237386
+0         Month    0.148770
+14  Scrap_Lag_3    0.111372
+12  Scrap_Lag_1    0.084977
+1     Month_Sin    0.063759
+
+=== Model Performance for BC07AP ===
+RMSE: 6.42
+MAE: 5.44
+R²: 0.8348
+MAPE: 13.30%
+
+Preparing features for spec: BC08AN
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BC08AN
+Training samples: 16
+Model trained for BC08AN
+
+Top 5 important features:
+                 feature  importance
+18  Scrap_Rolling_Mean_3    0.407119
+4               Prod_Qty    0.096852
+23           Prod_Growth    0.065709
+8         Stock_Coverage    0.063941
+16           Stock_Lag_2    0.055436
+
+=== Model Performance for BC08AN ===
+RMSE: 12.74
+MAE: 11.32
+R²: 0.5972
+MAPE: 38.88%
+
+Preparing features for spec: BC09AP
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BC09AP
+Training samples: 16
+Model trained for BC09AP
+
+Top 5 important features:
+           feature  importance
+5            Cycle    0.286526
+4         Prod_Qty    0.285720
+22    Scrap_Growth    0.145115
+12     Scrap_Lag_1    0.036992
+6   Adjusted_Stock    0.035222
+
+=== Model Performance for BC09AP ===
+RMSE: 16.57
+MAE: 11.90
+R²: 0.6733
+MAPE: 16.40%
+
+Preparing features for spec: BC10AN
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BC10AN
+Training samples: 16
+Model trained for BC10AN
+
+Top 5 important features:
+                 feature  importance
+4               Prod_Qty    0.341877
+8         Stock_Coverage    0.198261
+20  Scrap_Rolling_Mean_6    0.106292
+22          Scrap_Growth    0.044717
+0                  Month    0.042207
+
+=== Model Performance for BC10AN ===
+RMSE: 4.32
+MAE: 3.92
+R²: 0.7859
+MAPE: 8.22%
+
+Preparing features for spec: BC11AN
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BC11AN
+Training samples: 16
+Model trained for BC11AN
+
+Top 5 important features:
+      feature  importance
+0       Month         0.0
+1   Month_Sin         0.0
+26   Maker_XS         0.0
+25   Maker_HN         0.0
+24   Maker_DA         0.0
+
+=== Model Performance for BC11AN ===
+RMSE: 0.00
+MAE: 0.00
+R²: 1.0000
+MAPE: 0.00%
+
+Preparing features for spec: BC12BP
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BC12BP
+Training samples: 16
+Model trained for BC12BP
+
+Top 5 important features:
+                feature  importance
+5                 Cycle    0.162954
+22         Scrap_Growth    0.160244
+6        Adjusted_Stock    0.077420
+19  Scrap_Rolling_Std_3    0.075835
+8        Stock_Coverage    0.072747
+
+=== Model Performance for BC12BP ===
+RMSE: 8.01
+MAE: 5.20
+R²: -12.6854
+MAPE: 508.04%
+
+Preparing features for spec: BC17AP
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BC17AP
+Training samples: 16
+Model trained for BC17AP
+
+Top 5 important features:
+         feature  importance
+22  Scrap_Growth    0.211266
+4       Prod_Qty    0.192972
+1      Month_Sin    0.128703
+23   Prod_Growth    0.084954
+5          Cycle    0.067808
+
+=== Model Performance for BC17AP ===
+RMSE: 10.66
+MAE: 9.22
+R²: 0.6526
+MAPE: 339.26%
+
+Preparing features for spec: BC18AP
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BC18AP
+Training samples: 16
+Model trained for BC18AP
+
+Top 5 important features:
+                feature  importance
+8        Stock_Coverage    0.381491
+6        Adjusted_Stock    0.205271
+19  Scrap_Rolling_Std_3    0.086117
+12          Scrap_Lag_1    0.048834
+22         Scrap_Growth    0.048607
+
+=== Model Performance for BC18AP ===
+RMSE: 2.48
+MAE: 1.94
+R²: -0.4680
+MAPE: 87.64%
+
+Preparing features for spec: BD0150
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BD0150
+Training samples: 16
+Model trained for BD0150
+
+Top 5 important features:
+                 feature  importance
+21   Scrap_Rolling_Std_6    0.355145
+18  Scrap_Rolling_Mean_3    0.242232
+4               Prod_Qty    0.115349
+0                  Month    0.060245
+22          Scrap_Growth    0.049320
+
+=== Model Performance for BD0150 ===
+RMSE: 9.73
+MAE: 8.36
+R²: 0.0854
+MAPE: 12.67%
+
+Preparing features for spec: BD0350
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BD0350
+Training samples: 16
+Model trained for BD0350
+
+Top 5 important features:
+           feature  importance
+22    Scrap_Growth    0.274156
+4         Prod_Qty    0.175318
+8   Stock_Coverage    0.093765
+0            Month    0.087609
+6   Adjusted_Stock    0.061617
+
+=== Model Performance for BD0350 ===
+RMSE: 2.76
+MAE: 1.98
+R²: 0.8224
+MAPE: 23.28%
+
+Preparing features for spec: BD0570
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BD0570
+Training samples: 16
+Model trained for BD0570
+
+Top 5 important features:
+                 feature  importance
+4               Prod_Qty    0.270945
+8         Stock_Coverage    0.237643
+18  Scrap_Rolling_Mean_3    0.132637
+17           Stock_Lag_3    0.055947
+9            Order_Ratio    0.047040
+
+=== Model Performance for BD0570 ===
+RMSE: 6.90
+MAE: 6.63
+R²: -0.1560
+MAPE: 12.04%
+
+Preparing features for spec: BD0745
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BD0745
+Training samples: 16
+Model trained for BD0745
+
+Top 5 important features:
+                 feature  importance
+5                  Cycle    0.347453
+16           Stock_Lag_2    0.214314
+4               Prod_Qty    0.195388
+17           Stock_Lag_3    0.079023
+18  Scrap_Rolling_Mean_3    0.041332
+
+=== Model Performance for BD0745 ===
+RMSE: 12.19
+MAE: 6.74
+R²: 0.2945
+MAPE: 51.86%
+
+Preparing features for spec: BD0850
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BD0850
+Training samples: 16
+Model trained for BD0850
+
+Top 5 important features:
+                feature  importance
+22         Scrap_Growth    0.193229
+23          Prod_Growth    0.160614
+4              Prod_Qty    0.152251
+21  Scrap_Rolling_Std_6    0.137606
+8        Stock_Coverage    0.110520
+
+=== Model Performance for BD0850 ===
+RMSE: 13.19
+MAE: 12.10
+R²: -0.0174
+MAPE: 15.17%
+
+Preparing features for spec: BD0945
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BD0945
+Training samples: 16
+Model trained for BD0945
+
+Top 5 important features:
+          feature  importance
+6  Adjusted_Stock    0.597158
+1       Month_Sin    0.132925
+2       Month_Cos    0.091431
+3         Quarter    0.090362
+0           Month    0.088123
+
+=== Model Performance for BD0945 ===
+RMSE: 3.24
+MAE: 2.81
+R²: 0.7634
+MAPE: 58.37%
+
+Preparing features for spec: BD14AP
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BD14AP
+Training samples: 16
+Model trained for BD14AP
+
+Top 5 important features:
+                 feature  importance
+22          Scrap_Growth    0.264205
+4               Prod_Qty    0.246122
+18  Scrap_Rolling_Mean_3    0.122156
+8         Stock_Coverage    0.067479
+0                  Month    0.062888
+
+=== Model Performance for BD14AP ===
+RMSE: 3.91
+MAE: 3.72
+R²: 0.3267
+MAPE: 6.57%
+
+Preparing features for spec: BD16AN
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BD16AN
+Training samples: 16
+Model trained for BD16AN
+
+Top 5 important features:
+      feature  importance
+0       Month         0.0
+1   Month_Sin         0.0
+26   Maker_XS         0.0
+25   Maker_HN         0.0
+24   Maker_DA         0.0
+
+=== Model Performance for BD16AN ===
+RMSE: 0.00
+MAE: 0.00
+R²: 1.0000
+MAPE: 0.00%
+
+Preparing features for spec: BD18AP
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BD18AP
+Training samples: 16
+Model trained for BD18AP
+
+Top 5 important features:
+                 feature  importance
+22          Scrap_Growth    0.261033
+18  Scrap_Rolling_Mean_3    0.143320
+7             Scrap_Rate    0.129153
+20  Scrap_Rolling_Mean_6    0.074728
+1              Month_Sin    0.057534
+
+=== Model Performance for BD18AP ===
+RMSE: 3.20
+MAE: 2.49
+R²: 0.5238
+MAPE: 54.85%
+
+Preparing features for spec: BD20AN
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BD20AN
+Training samples: 16
+Model trained for BD20AN
+
+Top 5 important features:
+      feature  importance
+0       Month         0.0
+1   Month_Sin         0.0
+26   Maker_XS         0.0
+25   Maker_HN         0.0
+24   Maker_DA         0.0
+
+=== Model Performance for BD20AN ===
+RMSE: 0.00
+MAE: 0.00
+R²: 1.0000
+MAPE: 0.00%
+
+Preparing features for spec: BD21AN
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BD21AN
+Training samples: 16
+Model trained for BD21AN
+
+Top 5 important features:
+      feature  importance
+0       Month         0.0
+1   Month_Sin         0.0
+26   Maker_XS         0.0
+25   Maker_HN         0.0
+24   Maker_DA         0.0
+
+=== Model Performance for BD21AN ===
+RMSE: 0.00
+MAE: 0.00
+R²: 1.0000
+MAPE: 0.00%
+
+Preparing features for spec: BD23AN
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BD23AN
+Training samples: 16
+Model trained for BD23AN
+
+Top 5 important features:
+                 feature  importance
+4               Prod_Qty    0.231764
+13           Scrap_Lag_2    0.119203
+20  Scrap_Rolling_Mean_6    0.114963
+0                  Month    0.114114
+22          Scrap_Growth    0.089667
+
+=== Model Performance for BD23AN ===
+RMSE: 1.80
+MAE: 1.72
+R²: -1.7271
+MAPE: 70.94%
+
+Preparing features for spec: BD24AN
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BD24AN
+Training samples: 16
+Model trained for BD24AN
+
+Top 5 important features:
+      feature  importance
+0       Month         0.0
+1   Month_Sin         0.0
+26   Maker_XS         0.0
+25   Maker_HN         0.0
+24   Maker_DA         0.0
+
+=== Model Performance for BD24AN ===
+RMSE: 0.00
+MAE: 0.00
+R²: 1.0000
+MAPE: 0.00%
+
+Preparing features for spec: BD25AN
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BD25AN
+Training samples: 16
+Model trained for BD25AN
+
+Top 5 important features:
+                 feature  importance
+4               Prod_Qty    0.292800
+22          Scrap_Growth    0.130004
+8         Stock_Coverage    0.123350
+21   Scrap_Rolling_Std_6    0.113333
+18  Scrap_Rolling_Mean_3    0.108421
+
+=== Model Performance for BD25AN ===
+RMSE: 5.01
+MAE: 4.49
+R²: 0.7602
+MAPE: 17.49%
+
+Preparing features for spec: BD26AN
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BD26AN
+Training samples: 16
+Model trained for BD26AN
+
+Top 5 important features:
+                 feature  importance
+4               Prod_Qty    0.297998
+17           Stock_Lag_3    0.177855
+21   Scrap_Rolling_Std_6    0.164256
+19   Scrap_Rolling_Std_3    0.153645
+18  Scrap_Rolling_Mean_3    0.126568
+
+=== Model Performance for BD26AN ===
+RMSE: 80.66
+MAE: 72.60
+R²: -1.3237
+MAPE: 24.32%
+
+Preparing features for spec: BD28BP
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BD28BP
+Training samples: 16
+Model trained for BD28BP
+
+Top 5 important features:
+                 feature  importance
+13           Scrap_Lag_2    0.421710
+6         Adjusted_Stock    0.101885
+18  Scrap_Rolling_Mean_3    0.092058
+8         Stock_Coverage    0.077184
+19   Scrap_Rolling_Std_3    0.062538
+
+=== Model Performance for BD28BP ===
+RMSE: 3.46
+MAE: 2.49
+R²: 0.0000
+MAPE: 249.49%
+
+Preparing features for spec: BD29BP
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BD29BP
+Training samples: 16
+Model trained for BD29BP
+
+Top 5 important features:
+      feature  importance
+0       Month         0.0
+1   Month_Sin         0.0
+26   Maker_XS         0.0
+25   Maker_HN         0.0
+24   Maker_DA         0.0
+
+=== Model Performance for BD29BP ===
+RMSE: 0.00
+MAE: 0.00
+R²: 1.0000
+MAPE: 0.00%
+
+Preparing features for spec: BD33AP
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BD33AP
+Training samples: 16
+Model trained for BD33AP
+
+Top 5 important features:
+                 feature  importance
+20  Scrap_Rolling_Mean_6    0.347078
+4               Prod_Qty    0.226957
+22          Scrap_Growth    0.141813
+19   Scrap_Rolling_Std_3    0.063064
+0                  Month    0.031257
+
+=== Model Performance for BD33AP ===
+RMSE: 7.15
+MAE: 5.26
+R²: 0.5769
+MAPE: 7.73%
+
+Preparing features for spec: BD35AP
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BD35AP
+Training samples: 16
+Model trained for BD35AP
+
+Top 5 important features:
+      feature  importance
+0       Month         0.0
+1   Month_Sin         0.0
+26   Maker_XS         0.0
+25   Maker_HN         0.0
+24   Maker_DA         0.0
+
+=== Model Performance for BD35AP ===
+RMSE: 0.00
+MAE: 0.00
+R²: 1.0000
+MAPE: 0.00%
+
+Preparing features for spec: BD36AP
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BD36AP
+Training samples: 16
+Model trained for BD36AP
+
+Top 5 important features:
+                 feature  importance
+4               Prod_Qty    0.207963
+23           Prod_Growth    0.168012
+19   Scrap_Rolling_Std_3    0.115839
+18  Scrap_Rolling_Mean_3    0.103185
+21   Scrap_Rolling_Std_6    0.094834
+
+=== Model Performance for BD36AP ===
+RMSE: 2.82
+MAE: 2.54
+R²: 0.6707
+MAPE: 185.43%
+
+Preparing features for spec: BD37AI
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BD37AI
+Training samples: 16
+Model trained for BD37AI
+
+Top 5 important features:
+                 feature  importance
+16           Stock_Lag_2    0.398709
+18  Scrap_Rolling_Mean_3    0.154593
+4               Prod_Qty    0.130791
+12           Scrap_Lag_1    0.051220
+0                  Month    0.050046
+
+=== Model Performance for BD37AI ===
+RMSE: 12.79
+MAE: 11.16
+R²: 0.6282
+MAPE: 17.18%
+
+Preparing features for spec: BD40AI
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BD40AI
+Training samples: 16
+Model trained for BD40AI
+
+Top 5 important features:
+                 feature  importance
+4               Prod_Qty    0.343154
+18  Scrap_Rolling_Mean_3    0.155881
+22          Scrap_Growth    0.114982
+9            Order_Ratio    0.096694
+8         Stock_Coverage    0.051948
+
+=== Model Performance for BD40AI ===
+RMSE: 22.42
+MAE: 15.72
+R²: -0.1546
+MAPE: 13.09%
+
+Preparing features for spec: BD44AI
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BD44AI
+Training samples: 16
+Model trained for BD44AI
+
+Top 5 important features:
+                feature  importance
+5                 Cycle    0.339450
+4              Prod_Qty    0.292029
+8        Stock_Coverage    0.097260
+19  Scrap_Rolling_Std_3    0.073172
+15          Stock_Lag_1    0.044348
+
+=== Model Performance for BD44AI ===
+RMSE: 0.00
+MAE: 0.00
+R²: 0.0000
+MAPE: 0.42%
+
+Preparing features for spec: BD55BI
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BD55BI
+Training samples: 16
+Model trained for BD55BI
+
+Top 5 important features:
+                 feature  importance
+4               Prod_Qty    0.183458
+12           Scrap_Lag_1    0.094668
+19   Scrap_Rolling_Std_3    0.093692
+8         Stock_Coverage    0.090014
+18  Scrap_Rolling_Mean_3    0.084162
+
+=== Model Performance for BD55BI ===
+RMSE: 5.75
+MAE: 4.45
+R²: 0.4509
+MAPE: 280.32%
+
+Preparing features for spec: BE0145
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BE0145
+Training samples: 16
+Model trained for BE0145
+
+Top 5 important features:
+                 feature  importance
+20  Scrap_Rolling_Mean_6    0.325966
+18  Scrap_Rolling_Mean_3    0.190126
+9            Order_Ratio    0.064298
+16           Stock_Lag_2    0.061107
+12           Scrap_Lag_1    0.056096
+
+=== Model Performance for BE0145 ===
+RMSE: 38.97
+MAE: 30.52
+R²: 0.3286
+MAPE: 15.58%
+
+Preparing features for spec: BE0245
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BE0245
+Training samples: 16
+Model trained for BE0245
+
+Top 5 important features:
+                 feature  importance
+4               Prod_Qty    0.238321
+18  Scrap_Rolling_Mean_3    0.203308
+20  Scrap_Rolling_Mean_6    0.187501
+8         Stock_Coverage    0.118253
+16           Stock_Lag_2    0.064387
+
+=== Model Performance for BE0245 ===
+RMSE: 5.71
+MAE: 5.32
+R²: 0.8837
+MAPE: 13.09%
+
+Preparing features for spec: BE0345
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BE0345
+Training samples: 16
+Model trained for BE0345
+
+Top 5 important features:
+          feature  importance
+4        Prod_Qty    0.311896
+5           Cycle    0.277722
+6  Adjusted_Stock    0.062643
+2       Month_Cos    0.049688
+0           Month    0.048965
+
+=== Model Performance for BE0345 ===
+RMSE: 1.74
+MAE: 0.97
+R²: -3.0196
+MAPE: 39.86%
+
+Preparing features for spec: BE0445
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BE0445
+Training samples: 16
+Model trained for BE0445
+
+Top 5 important features:
+      feature  importance
+0       Month         0.0
+1   Month_Sin         0.0
+26   Maker_XS         0.0
+25   Maker_HN         0.0
+24   Maker_DA         0.0
+
+=== Model Performance for BE0445 ===
+RMSE: 0.00
+MAE: 0.00
+R²: 1.0000
+MAPE: 0.00%
+
+Preparing features for spec: BE0545
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BE0545
+Training samples: 16
+Model trained for BE0545
+
+Top 5 important features:
+                 feature  importance
+18  Scrap_Rolling_Mean_3    0.196304
+17           Stock_Lag_3    0.173787
+16           Stock_Lag_2    0.131609
+19   Scrap_Rolling_Std_3    0.128432
+15           Stock_Lag_1    0.105592
+
+=== Model Performance for BE0545 ===
+RMSE: 1.80
+MAE: 1.17
+R²: 0.0000
+MAPE: 116.84%
+
+Preparing features for spec: BE12BP
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BE12BP
+Training samples: 16
+Model trained for BE12BP
+
+Top 5 important features:
+           feature  importance
+4         Prod_Qty    0.347855
+6   Adjusted_Stock    0.180128
+5            Cycle    0.153831
+7       Scrap_Rate    0.090336
+17     Stock_Lag_3    0.087090
+
+=== Model Performance for BE12BP ===
+RMSE: 0.52
+MAE: 0.46
+R²: -0.4148
+MAPE: 42.09%
+
+Preparing features for spec: BE15BP
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BE15BP
+Training samples: 16
+Model trained for BE15BP
+
+Top 5 important features:
+                 feature  importance
+17           Stock_Lag_3    0.448780
+4               Prod_Qty    0.207041
+22          Scrap_Growth    0.079123
+18  Scrap_Rolling_Mean_3    0.061078
+21   Scrap_Rolling_Std_6    0.042161
+
+=== Model Performance for BE15BP ===
+RMSE: 4.07
+MAE: 3.56
+R²: 0.6788
+MAPE: 91.39%
+
+Preparing features for spec: BE16AP
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BE16AP
+Training samples: 16
+Model trained for BE16AP
+
+Top 5 important features:
+                 feature  importance
+8         Stock_Coverage    0.203997
+22          Scrap_Growth    0.136551
+4               Prod_Qty    0.117582
+21   Scrap_Rolling_Std_6    0.098054
+18  Scrap_Rolling_Mean_3    0.082303
+
+=== Model Performance for BE16AP ===
+RMSE: 12.49
+MAE: 10.22
+R²: 0.6715
+MAPE: 11.00%
+
+Preparing features for spec: BE20AN
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BE20AN
+Training samples: 16
+Model trained for BE20AN
+
+Top 5 important features:
+                feature  importance
+4              Prod_Qty    0.243736
+7            Scrap_Rate    0.230814
+19  Scrap_Rolling_Std_3    0.112082
+5                 Cycle    0.068396
+21  Scrap_Rolling_Std_6    0.065244
+
+=== Model Performance for BE20AN ===
+RMSE: 5.19
+MAE: 4.91
+R²: -0.3686
+MAPE: 104.48%
+
+Preparing features for spec: BE26AN
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BE26AN
+Training samples: 16
+Model trained for BE26AN
+
+Top 5 important features:
+      feature  importance
+0       Month         0.0
+1   Month_Sin         0.0
+26   Maker_XS         0.0
+25   Maker_HN         0.0
+24   Maker_DA         0.0
+
+=== Model Performance for BE26AN ===
+RMSE: 0.00
+MAE: 0.00
+R²: 1.0000
+MAPE: 0.00%
+
+Preparing features for spec: BE29AP
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BE29AP
+Training samples: 16
+Model trained for BE29AP
+
+Top 5 important features:
+                 feature  importance
+18  Scrap_Rolling_Mean_3    0.483197
+2              Month_Cos    0.244527
+4               Prod_Qty    0.097945
+8         Stock_Coverage    0.042655
+0                  Month    0.035059
+
+=== Model Performance for BE29AP ===
+RMSE: 2.51
+MAE: 2.27
+R²: 0.9187
+MAPE: 3.97%
+
+Preparing features for spec: BE40AP
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BE40AP
+Training samples: 16
+Model trained for BE40AP
+
+Top 5 important features:
+        feature  importance
+1     Month_Sin    0.249677
+17  Stock_Lag_3    0.223866
+2     Month_Cos    0.217339
+0         Month    0.159772
+3       Quarter    0.149347
+
+=== Model Performance for BE40AP ===
+RMSE: 0.00
+MAE: 0.00
+R²: 1.0000
+MAPE: 0.00%
+
+Preparing features for spec: BE43AI
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BE43AI
+Training samples: 16
+Model trained for BE43AI
+
+Top 5 important features:
+                 feature  importance
+6         Adjusted_Stock    0.295331
+4               Prod_Qty    0.250564
+1              Month_Sin    0.072186
+18  Scrap_Rolling_Mean_3    0.054332
+22          Scrap_Growth    0.046487
+
+=== Model Performance for BE43AI ===
+RMSE: 13.41
+MAE: 11.94
+R²: -3.1160
+MAPE: 20.11%
+
+Preparing features for spec: BE44AI
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BE44AI
+Training samples: 16
+Model trained for BE44AI
+
+Top 5 important features:
+                 feature  importance
+17           Stock_Lag_3    0.251538
+4               Prod_Qty    0.181857
+20  Scrap_Rolling_Mean_6    0.134777
+18  Scrap_Rolling_Mean_3    0.069838
+8         Stock_Coverage    0.058281
+
+=== Model Performance for BE44AI ===
+RMSE: 27.42
+MAE: 21.16
+R²: -6.6331
+MAPE: 9.44%
+
+Preparing features for spec: BE45AI
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BE45AI
+Training samples: 16
+Model trained for BE45AI
+
+Top 5 important features:
+                 feature  importance
+18  Scrap_Rolling_Mean_3    0.398618
+5                  Cycle    0.134860
+7             Scrap_Rate    0.103669
+22          Scrap_Growth    0.072034
+4               Prod_Qty    0.068353
+
+=== Model Performance for BE45AI ===
+RMSE: 11.41
+MAE: 9.53
+R²: 0.3940
+MAPE: 8.18%
+
+Preparing features for spec: BE46AI
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BE46AI
+Training samples: 16
+Model trained for BE46AI
+
+Top 5 important features:
+                 feature  importance
+4               Prod_Qty    0.187884
+18  Scrap_Rolling_Mean_3    0.109018
+12           Scrap_Lag_1    0.096936
+7             Scrap_Rate    0.092183
+20  Scrap_Rolling_Mean_6    0.085221
+
+=== Model Performance for BE46AI ===
+RMSE: 28.71
+MAE: 27.01
+R²: 0.2433
+MAPE: 10.64%
+
+Preparing features for spec: BE49AI
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BE49AI
+Training samples: 16
+Model trained for BE49AI
+
+Top 5 important features:
+                 feature  importance
+7             Scrap_Rate    0.286404
+18  Scrap_Rolling_Mean_3    0.212294
+4               Prod_Qty    0.119417
+20  Scrap_Rolling_Mean_6    0.118451
+8         Stock_Coverage    0.063867
+
+=== Model Performance for BE49AI ===
+RMSE: 3.98
+MAE: 2.63
+R²: 0.3954
+MAPE: 72.52%
+
+Preparing features for spec: BG0145
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BG0145
+Training samples: 16
+Model trained for BG0145
+
+Top 5 important features:
+                 feature  importance
+4               Prod_Qty    0.371160
+8         Stock_Coverage    0.137568
+22          Scrap_Growth    0.080871
+20  Scrap_Rolling_Mean_6    0.080185
+2              Month_Cos    0.049996
+
+=== Model Performance for BG0145 ===
+RMSE: 20.11
+MAE: 13.48
+R²: 0.4940
+MAPE: 21.09%
+
+Preparing features for spec: BG02BP
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BG02BP
+Training samples: 16
+Model trained for BG02BP
+
+Top 5 important features:
+           feature  importance
+4         Prod_Qty    0.194810
+16     Stock_Lag_2    0.151981
+5            Cycle    0.115303
+10  Total_Capacity    0.105422
+7       Scrap_Rate    0.089940
+
+=== Model Performance for BG02BP ===
+RMSE: 3.08
+MAE: 1.66
+R²: 0.4950
+MAPE: 26.13%
+
+Preparing features for spec: BG03BV
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BG03BV
+Training samples: 16
+Model trained for BG03BV
+
+Top 5 important features:
+           feature  importance
+17     Stock_Lag_3    0.285411
+4         Prod_Qty    0.180509
+6   Adjusted_Stock    0.127883
+23     Prod_Growth    0.098334
+14     Scrap_Lag_3    0.048987
+
+=== Model Performance for BG03BV ===
+RMSE: 4.17
+MAE: 3.62
+R²: -0.9280
+MAPE: 14.54%
+
+Preparing features for spec: BG0450
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BG0450
+Training samples: 16
+Model trained for BG0450
+
+Top 5 important features:
+                 feature  importance
+20  Scrap_Rolling_Mean_6    0.238691
+18  Scrap_Rolling_Mean_3    0.218263
+4               Prod_Qty    0.184433
+12           Scrap_Lag_1    0.119115
+19   Scrap_Rolling_Std_3    0.027882
+
+=== Model Performance for BG0450 ===
+RMSE: 9.47
+MAE: 8.32
+R²: 0.4043
+MAPE: 32.82%
+
+Preparing features for spec: BG05BP
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BG05BP
+Training samples: 16
+Model trained for BG05BP
+
+Top 5 important features:
+                 feature  importance
+4               Prod_Qty    0.261037
+23           Prod_Growth    0.117954
+20  Scrap_Rolling_Mean_6    0.102102
+22          Scrap_Growth    0.077732
+17           Stock_Lag_3    0.066698
+
+=== Model Performance for BG05BP ===
+RMSE: 5.40
+MAE: 4.46
+R²: 0.7532
+MAPE: 9.12%
+
+Preparing features for spec: BG06BP
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BG06BP
+Training samples: 16
+Model trained for BG06BP
+
+Top 5 important features:
+           feature  importance
+4         Prod_Qty    0.258571
+6   Adjusted_Stock    0.201148
+9      Order_Ratio    0.168345
+16     Stock_Lag_2    0.135960
+17     Stock_Lag_3    0.045466
+
+=== Model Performance for BG06BP ===
+RMSE: 4.78
+MAE: 4.39
+R²: -1.6076
+MAPE: 62.26%
+
+Preparing features for spec: BG07BP
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BG07BP
+Training samples: 16
+Model trained for BG07BP
+
+Top 5 important features:
+                 feature  importance
+18  Scrap_Rolling_Mean_3    0.384774
+4               Prod_Qty    0.200114
+22          Scrap_Growth    0.136179
+14           Scrap_Lag_3    0.061352
+6         Adjusted_Stock    0.033582
+
+=== Model Performance for BG07BP ===
+RMSE: 14.80
+MAE: 9.35
+R²: 0.4890
+MAPE: 69.68%
+
+Preparing features for spec: BG08BP
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BG08BP
+Training samples: 16
+Model trained for BG08BP
+
+Top 5 important features:
+                 feature  importance
+4               Prod_Qty    0.262049
+13           Scrap_Lag_2    0.156009
+5                  Cycle    0.137305
+17           Stock_Lag_3    0.084219
+20  Scrap_Rolling_Mean_6    0.072843
+
+=== Model Performance for BG08BP ===
+RMSE: 12.83
+MAE: 11.17
+R²: 0.4605
+MAPE: 94.73%
+
+Preparing features for spec: BG14BP
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BG14BP
+Training samples: 16
+Model trained for BG14BP
+
+Top 5 important features:
+                 feature  importance
+19   Scrap_Rolling_Std_3    0.307710
+18  Scrap_Rolling_Mean_3    0.161344
+20  Scrap_Rolling_Mean_6    0.108852
+6         Adjusted_Stock    0.089716
+0                  Month    0.088561
+
+=== Model Performance for BG14BP ===
+RMSE: 0.01
+MAE: 0.01
+R²: 0.0000
+MAPE: 0.63%
+
+Preparing features for spec: BG22BP
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BG22BP
+Training samples: 16
+Model trained for BG22BP
+
+Top 5 important features:
+           feature  importance
+22    Scrap_Growth    0.318045
+4         Prod_Qty    0.097878
+16     Stock_Lag_2    0.095835
+8   Stock_Coverage    0.092156
+9      Order_Ratio    0.072574
+
+=== Model Performance for BG22BP ===
+RMSE: 14.91
+MAE: 11.65
+R²: 0.0840
+MAPE: 34.03%
+
+Preparing features for spec: BJ01BP
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BJ01BP
+Training samples: 16
+Model trained for BJ01BP
+
+Top 5 important features:
+                 feature  importance
+8         Stock_Coverage    0.420896
+4               Prod_Qty    0.150824
+5                  Cycle    0.093880
+0                  Month    0.064233
+18  Scrap_Rolling_Mean_3    0.053184
+
+=== Model Performance for BJ01BP ===
+RMSE: 21.52
+MAE: 18.45
+R²: -3.7169
+MAPE: 74.47%
+
+Preparing features for spec: BJ03B9
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BJ03B9
+Training samples: 16
+Model trained for BJ03B9
+
+Top 5 important features:
+      feature  importance
+0       Month         0.0
+1   Month_Sin         0.0
+26   Maker_XS         0.0
+25   Maker_HN         0.0
+24   Maker_DA         0.0
+
+=== Model Performance for BJ03B9 ===
+RMSE: 0.00
+MAE: 0.00
+R²: 1.0000
+MAPE: 0.00%
+
+Preparing features for spec: BJ03BP
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BJ03BP
+Training samples: 16
+Model trained for BJ03BP
+
+Top 5 important features:
+        feature  importance
+16  Stock_Lag_2    0.214957
+1     Month_Sin    0.131510
+2     Month_Cos    0.125688
+0         Month    0.091194
+15  Stock_Lag_1    0.087931
+
+=== Model Performance for BJ03BP ===
+RMSE: 7.43
+MAE: 4.82
+R²: -0.6909
+MAPE: 51.47%
+
+Preparing features for spec: BJ0850
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BJ0850
+Training samples: 16
+Model trained for BJ0850
+
+Top 5 important features:
+        feature  importance
+7    Scrap_Rate    0.435286
+5         Cycle    0.180427
+4      Prod_Qty    0.172350
+0         Month    0.040163
+12  Scrap_Lag_1    0.031869
+
+=== Model Performance for BJ0850 ===
+RMSE: 1.51
+MAE: 0.85
+R²: -0.3590
+MAPE: 29.16%
+
+Preparing features for spec: BJ14BP
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BJ14BP
+Training samples: 16
+Model trained for BJ14BP
+
+Top 5 important features:
+                 feature  importance
+19   Scrap_Rolling_Std_3    0.200905
+21   Scrap_Rolling_Std_6    0.154204
+18  Scrap_Rolling_Mean_3    0.152447
+20  Scrap_Rolling_Mean_6    0.099869
+1              Month_Sin    0.084628
+
+=== Model Performance for BJ14BP ===
+RMSE: 1.00
+MAE: 0.52
+R²: -0.3344
+MAPE: 18.37%
+
+Preparing features for spec: BJ23BI
+Features prepared: 20 rows, 42 columns
+
+Training model for spec: BJ23BI
+Training samples: 16
+Model trained for BJ23BI
+
+Top 5 important features:
+                 feature  importance
+8         Stock_Coverage    0.265204
+1              Month_Sin    0.191229
+15           Stock_Lag_1    0.121486
+18  Scrap_Rolling_Mean_3    0.092747
+0                  Month    0.073353
+
+=== Model Performance for BJ23BI ===
+RMSE: 7.49
+MAE: 5.40
+R²: -1.0382
+MAPE: 77.01%
+
+============================================================
+Training completed: 80/80 models trained
+============================================================
+Models trained: 80 specs
+
+================================================================================
+GENERATING ML ORDER RECOMMENDATIONS
+================================================================================
+
+============================================================
+Predicting requirements for 1/2025
+Based on data up to 12/2024
+============================================================
+
+Predictions completed: 7 specs need ordering
+
+ML Recommendations generated: 2 specs
+
+================================================================================
+EXTRACTING ACTUAL ORDERS (September 2025)
+================================================================================
+
+Actual orders extracted: 29 specs
+
+================================================================================
+COMPARING ORDERS
+================================================================================
+
+Comparison completed: 31 specs
+No specs ordered by both ML and actual
+
+================================================================================
+ORDER COMPARISON REPORT - SEPTEMBER 2025
+ML Recommendations vs Actual Orders
+================================================================================
+
+--------------------------------------------------------------------------------
+ML ORDER SUMMARY BY MAKER
+--------------------------------------------------------------------------------
+
+HN:
+  Specs: 1
+  Total EA: 420
+  Total Boxes: 28
+  Containers: 1 x 20ft, 0 x 40ft
+
+XS:
+  Specs: 1
+  Total EA: 672
+  Total Boxes: 28
+  Containers: 1 x 20ft, 0 x 40ft
+
+ML TOTAL:
+  Specs: 2
+  Total EA: 1092
+  Total Boxes: 56
+  Total Containers: 2 x 20ft, 0 x 40ft
+
+ML SPECS TO ORDER:
+  BJ01BP (HN): 420 EA (28 boxes)
+  BE49AI (XS): 672 EA (28 boxes)
+
+--------------------------------------------------------------------------------
+ACTUAL ORDER SUMMARY BY MAKER
+--------------------------------------------------------------------------------
+
+DA:
+  Specs: 11
+  Total EA: 1010
+  Total Boxes: 40
+
+XS:
+  Specs: 18
+  Total EA: 1369
+  Total Boxes: 71
+
+ACTUAL TOTAL:
+  Specs: 29
+  Total EA: 2379
+  Total Boxes: 111
+
+ACTUAL SPECS ORDERED:
+  B50750 (XS): 16 EA (1 boxes)
+  B52750 (XS): 80 EA (5 boxes)
+  B53170 (XS): 10 EA (1 boxes)
+  B55140 (XS): 118 EA (4 boxes)
+  BC06AP (XS): 96 EA (4 boxes)
+  BC07AP (DA): 40 EA (1 boxes)
+  BC08AN (XS): 29 EA (1 boxes)
+  BC10AN (DA): 40 EA (1 boxes)
+  BD0150 (XS): 24 EA (1 boxes)
+  BD0570 (DA): 126 EA (7 boxes)
+  BD0850 (XS): 64 EA (4 boxes)
+  BD23AN (DA): 40 EA (1 boxes)
+  BD26AN (DA): 120 EA (3 boxes)
+  BD33AP (DA): 162 EA (9 boxes)
+  BD37AI (XS): 40 EA (2 boxes)
+  BD40AI (XS): 120 EA (6 boxes)
+  BE0145 (XS): 160 EA (8 boxes)
+  BE0245 (XS): 80 EA (4 boxes)
+  BE16AP (XS): 94 EA (6 boxes)
+  BE29AP (DA): 108 EA (6 boxes)
+  BE43AI (XS): 32 EA (2 boxes)
+  BE44AI (DA): 144 EA (4 boxes)
+  BE45AI (DA): 180 EA (6 boxes)
+  BE46AI (XS): 232 EA (12 boxes)
+  BG0145 (XS): 16 EA (1 boxes)
+  BG03BV (DA): 26 EA (1 boxes)
+  BG0450 (DA): 24 EA (1 boxes)
+  BG05BP (XS): 78 EA (5 boxes)
+  BG08BP (XS): 80 EA (4 boxes)
+
+--------------------------------------------------------------------------------
+ML RECOMMENDED BUT NOT ORDERED (2 specs)
+--------------------------------------------------------------------------------
+BE49AI: 672 EA (28 boxes)
+BJ01BP: 420 EA (28 boxes)
+
+--------------------------------------------------------------------------------
+ORDERED BUT ML DIDN'T RECOMMEND (29 specs)
+--------------------------------------------------------------------------------
+B50750: 16 EA (1 boxes)
+B52750: 80 EA (5 boxes)
+B53170: 10 EA (1 boxes)
+B55140: 118 EA (4 boxes)
+BC06AP: 96 EA (4 boxes)
+BC07AP: 40 EA (1 boxes)
+BC08AN: 29 EA (1 boxes)
+BC10AN: 40 EA (1 boxes)
+BD0150: 24 EA (1 boxes)
+BD0570: 126 EA (7 boxes)
+
+================================================================================
+
+Comparison data exported to: test/order_comparison_september_20251021_224738.csv
+No specs ordered by both ML and actual
+Comparison report exported to: test/order_comparison_report_20251021_224738.txt
+
+================================================================================
+COMPARISON COMPLETED!
+================================================================================
+
+✓ Order comparison completed successfully
+
+================================================================================
+                            TESTING SUITE COMPLETED                             
+================================================================================
+
+Started: 2025-10-21 22:47:23
+Finished: 2025-10-21 22:47:38
+Duration: 0:00:15.836147
+
+--------------------------------------------------------------------------------
+RESULTS SUMMARY
+--------------------------------------------------------------------------------
+
+Generated files:
+  1. backtest_september_results_*.csv
+  2. backtest_september_summary_*.txt
+  3. order_comparison_september_*.csv
+  4. order_comparison_report_*.txt
+
+All files are saved in the 'test/' directory
+
+Review the .txt files for detailed analysis and insights.
+
+================================================================================
+                 Thank you for using Bladder ML Testing Suite!                  
+================================================================================
+

@@ -100,7 +100,8 @@ class SeptemberBacktest:
             df_train_features,
             feature_cols,
             specs=test_specs,
-            min_samples=6  # Lower threshold untuk backtest
+            min_samples=6,  # Lower threshold untuk backtest
+            engineer=self.engineer  # Pass engineer object
         )
         
         print(f"\nModels trained: {len(results)} specs")
